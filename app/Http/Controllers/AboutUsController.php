@@ -6,25 +6,39 @@ use App\Models\aboutUs;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
 use App\classes\homeSetting;
+use Illuminate\Support\Facades\Storage;
 
 class AboutUsController extends Controller
 {
-    public function create_edit(aboutUs $aboutUs = null)
+    public function create_edit()
     {
         $setting = homeSetting::document();
+        $aboutUs = aboutUs::first();
         return view('admin.aboutUs.create', ['aboutUs' => $aboutUs, 'setting'=>$setting]);
     }
 
     public function updateOrcreate(Request $request)
     {
-        aboutUs::upsert([
-            'id' => isset($request->id) ? $request->id : 1,
+        $id = $request->id ?? 1;
+        $aboutUs = aboutUs::find($id);
+        $data = [
             'title' => $request->title,
-            'description' => $request->description],
-            ['id'], // unique
-            ['title', 'description']);
+            'description' => $request->description,
+            'image_title' => $request->image_title,
+            'image_subtitle' => $request->image_subtitle,
+        ];
+        if ($request->hasFile('image')) {
+            if ($aboutUs && $aboutUs->image) {
+                Storage::disk('public')->delete($aboutUs->image);
+            }
+            $data['image'] = $request->file('image')->store('aboutUs', 'public');
+        }
+        aboutUs::updateOrCreate(
+            ['id' => $id],
+            $data
+        );
 
-        return to_route('aboutUs.list');
+        return redirect()->back()->with('success', 'اطلاعات با موفقیت ذخیره شدند');
     }
 
     public function index()

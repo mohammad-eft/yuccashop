@@ -1,9 +1,53 @@
 @extends('admin.app.dashboard')
 @section('title')
-    طبابوک | ایجاد پک
+    شهرپشم | ایجاد پک
 @endsection
 @section('content')
     <style>
+        /* ===== پالت رنگی Ecommerce ===== */
+        :root {
+            --ecommerce-primary: #4C6B62;
+            --ecommerce-primary-dark: #3B554D;
+            --ecommerce-sage: #95ADA2;
+            --ecommerce-primary-soft: #EDF3EF;
+            --ecommerce-primary-muted: #DCE8DF;
+
+            --ecommerce-accent: #EA9CA1;
+            --ecommerce-accent-soft: #F5E8E6;
+            --ecommerce-lavender: #B4A0D4;
+            --ecommerce-danger: #C65D6D;
+            --ecommerce-danger-soft: #FBEAEC;
+            --ecommerce-danger-hover: #F6DADD;
+
+            --ecommerce-bg: #f8f9fb;
+            --ecommerce-surface: #FFFFFF;
+            --ecommerce-surface-warm: #FBF6EF;
+            --ecommerce-border: #E9E2D9;
+            --ecommerce-border-light: #F0EAE2;
+            --ecommerce-border-input: #E8E3DA;
+            --ecommerce-border-dashed: #D8D0C5;
+            --ecommerce-border-soft: #DCE8DF;
+
+            --ecommerce-text: #344B43;
+            --ecommerce-text-secondary: #465F56;
+            --ecommerce-text-muted: #87978F;
+            --ecommerce-text-placeholder: #A6ADA6;
+            --ecommerce-text-light: #718078;
+
+            --ecommerce-success: #4C6B62;
+            --ecommerce-success-bg: #EDF3EF;
+            --ecommerce-error: #D96F7D;
+            --ecommerce-error-bg: #FBEAEC;
+
+            --ecommerce-shadow-sm: 0 4px 14px rgba(76, 107, 98, .05);
+            --ecommerce-shadow-md: 0 5px 22px rgba(76, 107, 98, .07);
+            --ecommerce-shadow-lg: 0 12px 28px rgba(76, 107, 98, .16);
+            --ecommerce-shadow-btn: 0 5px 12px rgba(76, 107, 98, .18);
+
+            --ecommerce-badge-bg: #e8eeff;
+            --ecommerce-focus-ring: rgba(76, 107, 98, .12);
+        }
+
         /* ===== MultiSelect Base Styles ===== */
         .multi-select {
             position: relative;
@@ -17,9 +61,9 @@
             gap: 6px;
             min-height: 46px;
             padding: 8px 12px;
-            border: 1px solid #cbd5e1;
+            border: 1px solid var(--ecommerce-border-input);
             border-radius: 12px;
-            background: #fff;
+            background: var(--ecommerce-surface);
             cursor: pointer;
             transition: all 0.2s;
             direction: rtl;
@@ -28,16 +72,16 @@
         }
 
         .multi-select .multi-select-header:hover {
-            border-color: #818cf8;
+            border-color: var(--ecommerce-sage);
         }
 
         .multi-select .multi-select-header.multi-select-header-active {
-            border-color: #6366f1;
-            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+            border-color: var(--ecommerce-primary);
+            box-shadow: 0 0 0 3px var(--ecommerce-focus-ring);
         }
 
         .multi-select-header-placeholder {
-            color: #94a3b8;
+            color: var(--ecommerce-text-placeholder);
             font-size: 14px;
         }
 
@@ -45,8 +89,8 @@
             display: inline-flex;
             align-items: center;
             gap: 4px;
-            background: #eef2ff;
-            color: #4338ca;
+            background: var(--ecommerce-primary-soft);
+            color: var(--ecommerce-primary-dark);
             padding: 3px 8px;
             border-radius: 8px;
             font-size: 12px;
@@ -56,7 +100,7 @@
         }
 
         .multi-select-header-option small {
-            color: #6366f1;
+            color: var(--ecommerce-primary);
             font-size: 11px;
         }
 
@@ -67,7 +111,7 @@
             width: 16px;
             height: 16px;
             border-radius: 50%;
-            background: #ef4444;
+            background: var(--ecommerce-danger);
             color: #fff;
             border: none;
             cursor: pointer;
@@ -79,12 +123,12 @@
         }
 
         .multi-select-header-remove:hover {
-            background: #dc2626;
+            background: var(--ecommerce-error);
         }
 
         .multi-select-header-max {
             font-size: 11px;
-            color: #64748b;
+            color: var(--ecommerce-text-muted);
             margin-right: auto;
         }
 
@@ -95,10 +139,10 @@
             left: 0;
             right: 0;
             z-index: 100;
-            background: #fff;
-            border: 1px solid #cbd5e1;
+            background: var(--ecommerce-surface);
+            border: 1px solid var(--ecommerce-border-input);
             border-radius: 12px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            box-shadow: var(--ecommerce-shadow-lg);
             padding: 8px;
             margin-top: 4px;
             max-height: 320px;
@@ -116,18 +160,18 @@
             box-sizing: border-box;
             padding: 8px 12px;
             margin-bottom: 6px;
-            border: 1px solid #cbd5e1;
+            border: 1px solid var(--ecommerce-border-input);
             border-radius: 8px;
             font-size: 13px;
             outline: none;
-            background: #f8fafc;
+            background: var(--ecommerce-bg);
             direction: rtl;
             text-align: right;
         }
 
         .multi-select-search:focus {
-            border-color: #6366f1;
-            background: #fff;
+            border-color: var(--ecommerce-primary);
+            background: var(--ecommerce-surface);
         }
 
         .multi-select-option,
@@ -148,14 +192,14 @@
         .multi-select-option:hover,
         .multi-select-all:hover,
         .multi-select-group:hover {
-            background: #f1f5f9;
+            background: var(--ecommerce-bg);
         }
 
         .multi-select-option.multi-select-selected,
         .multi-select-all.multi-select-selected,
         .multi-select-group.multi-select-selected {
-            background: #eef2ff;
-            color: #4338ca;
+            background: var(--ecommerce-primary-soft);
+            color: var(--ecommerce-primary-dark);
             font-weight: 500;
         }
 
@@ -163,7 +207,7 @@
             width: 16px;
             height: 16px;
             min-width: 16px;
-            border: 2px solid #cbd5e1;
+            border: 2px solid var(--ecommerce-border-dashed);
             border-radius: 50%;
             position: relative;
             transition: all 0.15s;
@@ -173,8 +217,8 @@
         .multi-select-option.multi-select-selected .multi-select-option-radio,
         .multi-select-all.multi-select-selected .multi-select-option-radio,
         .multi-select-group.multi-select-selected .multi-select-option-radio {
-            border-color: #6366f1;
-            background: #6366f1;
+            border-color: var(--ecommerce-primary);
+            background: var(--ecommerce-primary);
         }
 
         .multi-select-option.multi-select-selected .multi-select-option-radio::after,
@@ -196,7 +240,7 @@
         }
 
         .multi-select-all {
-            border-bottom: 1px solid #e2e8f0;
+            border-bottom: 1px solid var(--ecommerce-border-light);
             border-radius: 8px 8px 0 0;
             margin-bottom: 4px;
             font-weight: 600;
@@ -204,18 +248,18 @@
 
         .multi-select-group {
             font-weight: 600;
-            color: #334155;
+            color: var(--ecommerce-text-secondary);
             margin-top: 4px;
         }
 
         .multi-select.disabled .multi-select-header {
-            background: #f1f5f9;
+            background: var(--ecommerce-bg);
             cursor: not-allowed;
             opacity: 0.6;
         }
 
         .multi-select-invalid .multi-select-header {
-            border-color: #ef4444;
+            border-color: var(--ecommerce-error);
         }
 
         /* ===== کلاس‌های کمکی جستجو ===== */
@@ -225,34 +269,374 @@
             display: none !important;
         }
 
+        /* ===== ردیف‌های ترکیب محصولات متغیر ===== */
+        .multi-select-variant-option {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            min-height: 40px;
+            margin: 3px 22px 3px 0;
+            padding: 8px 12px;
+            border: 1px solid var(--ecommerce-border-input);
+            border-radius: 9px;
+            background: var(--ecommerce-surface);
+            cursor: pointer;
+            direction: rtl;
+            transition: background .15s, border-color .15s;
+        }
+
+        .multi-select-variant-option:hover {
+            background: var(--ecommerce-bg);
+            border-color: var(--ecommerce-primary-muted);
+        }
+
+        .multi-select-variant-option.is-selected {
+            background: var(--ecommerce-primary-soft);
+            border-color: var(--ecommerce-sage);
+        }
+
+        .multi-select-variant-main {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            min-width: 0;
+        }
+
+        .multi-select-variant-checkbox {
+            width: 16px;
+            height: 16px;
+            flex: 0 0 16px;
+            accent-color: var(--ecommerce-primary);
+        }
+
+        .multi-select-variant-path {
+            color: var(--ecommerce-text-secondary);
+            font-size: 12px;
+            line-height: 1.8;
+            overflow-wrap: anywhere;
+        }
+
+        .multi-select-variant-price {
+            flex-shrink: 0;
+            color: var(--ecommerce-primary);
+            font-size: 12px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .multi-select-option.is-variable-parent {
+            cursor: default;
+            background: var(--ecommerce-bg);
+            font-weight: 700;
+        }
+
+        .multi-select-option.is-variable-parent .multi-select-option-radio {
+            display: none;
+        }
+
+        .multi-select-option.is-variable-parent:hover {
+            background: var(--ecommerce-primary-soft);
+        }
+
+        .multi-select-variant-option.multi-select-hidden {
+            display: none !important;
+        }
+
         .multi-select-no-result {
             text-align: center;
             padding: 16px;
-            color: #94a3b8;
+            color: var(--ecommerce-text-placeholder);
             font-size: 13px;
             font-style: italic;
+        }
+
+        .multi-select-filter-hidden {
+            display: none !important;
+        }
+
+        /* ===== استایل‌های کمکی پالت برای جایگزینی کلاس‌های Tailwind ===== */
+        .pf-card {
+            background: var(--ecommerce-surface);
+            border: 1px solid var(--ecommerce-border);
+            border-radius: 16px;
+            box-shadow: var(--ecommerce-shadow-sm);
+        }
+
+        .pf-card-soft {
+            background: var(--ecommerce-primary-soft);
+            border: 1px solid var(--ecommerce-border-soft);
+            border-radius: 16px;
+        }
+
+        .pf-btn-primary {
+            background: var(--ecommerce-primary);
+            color: #fff;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 500;
+            padding: 10px 20px;
+            transition: background .2s, transform .2s;
+            box-shadow: var(--ecommerce-shadow-btn);
+        }
+
+        .pf-btn-primary:hover {
+            background: var(--ecommerce-primary-dark);
+            transform: translateY(-1px);
+        }
+
+        .pf-input {
+            width: 100%;
+            padding: 10px 16px;
+            border: 1px solid var(--ecommerce-border-input);
+            border-radius: 12px;
+            background: var(--ecommerce-surface);
+            font-size: 14px;
+            color: var(--ecommerce-text-secondary);
+            outline: none;
+            transition: border-color .2s, box-shadow .2s;
+        }
+
+        .pf-input:focus {
+            border-color: var(--ecommerce-primary);
+            box-shadow: 0 0 0 3px var(--ecommerce-focus-ring);
+        }
+
+        .pf-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--ecommerce-text-secondary);
+            margin-bottom: 6px;
+        }
+
+        .pf-text-muted {
+            color: var(--ecommerce-text-muted);
+        }
+
+        .pf-text {
+            color: var(--ecommerce-text);
+        }
+
+        .pf-text-secondary {
+            color: var(--ecommerce-text-secondary);
+        }
+
+        .pf-badge {
+            background: var(--ecommerce-badge-bg);
+            color: var(--ecommerce-primary);
+            padding: 6px 10px;
+            border-radius: 12px;
+        }
+
+        .pf-icon-box {
+            background: var(--ecommerce-primary-soft);
+            color: var(--ecommerce-primary);
+            border-radius: 12px;
+            padding: 8px;
+        }
+
+        .pf-danger-text {
+            color: var(--ecommerce-error);
+        }
+
+        .pf-error-box {
+            border: 1px solid var(--ecommerce-danger-soft);
+            background: var(--ecommerce-danger-soft);
+            color: var(--ecommerce-danger);
+            border-radius: 12px;
+            padding: 12px;
+            font-size: 13px;
+        }
+
+        .pf-switch {
+            position: relative;
+            display: inline-flex;
+            width: 48px;
+            height: 27px;
+            cursor: pointer;
+        }
+
+        .pf-switch input {
+            position: absolute;
+            opacity: 0;
+        }
+
+        .pf-switch span:first-of-type {
+            width: 100%;
+            height: 100%;
+            border-radius: 99px;
+            background: var(--ecommerce-border-dashed);
+            transition: .2s;
+        }
+
+        .pf-switch span:last-of-type {
+            position: absolute;
+            top: 4px;
+            left: 4px;
+            width: 19px;
+            height: 19px;
+            border-radius: 50%;
+            background: #fff;
+            box-shadow: 0 1px 4px #0002;
+            transition: .2s;
+        }
+
+        .pf-switch input:checked+span:first-of-type {
+            background: var(--ecommerce-primary);
+        }
+
+        .pf-switch input:checked~span:last-of-type {
+            transform: translateX(21px);
+        }
+
+        .pf-dropzone {
+            border: 2px dashed var(--ecommerce-border-dashed);
+            border-radius: 12px;
+            background: var(--ecommerce-bg);
+            transition: border-color .2s, background .2s;
+        }
+
+        .pf-dropzone:hover {
+            border-color: var(--ecommerce-sage);
+        }
+
+        .pf-dropzone-active {
+            border-color: var(--ecommerce-primary);
+            background: var(--ecommerce-primary-soft);
+        }
+
+        .pf-gallery-item {
+            background: var(--ecommerce-bg);
+            border: 1px solid var(--ecommerce-border-input);
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .pf-gallery-remove {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: var(--ecommerce-danger);
+            color: #fff;
+            border-radius: 50%;
+            padding: 2px;
+            font-size: 10px;
+        }
+
+        .pf-summary-box {
+            background: linear-gradient(135deg, var(--ecommerce-primary-soft) 0%, var(--ecommerce-surface) 100%);
+            border: 1px solid var(--ecommerce-border-soft);
+            border-radius: 16px;
+            box-shadow: var(--ecommerce-shadow-sm);
+        }
+
+        .pf-summary-total {
+            border-top: 1px solid var(--ecommerce-border-soft);
+        }
+
+        .pf-modal-backdrop {
+            background: rgba(52, 75, 67, 0.55);
+        }
+
+        .pf-modal {
+            background: var(--ecommerce-surface);
+            border-radius: 16px;
+            box-shadow: var(--ecommerce-shadow-lg);
+        }
+
+        .pf-modal-header {
+            border-bottom: 1px solid var(--ecommerce-border);
+        }
+
+        .pf-modal-footer {
+            border-top: 1px solid var(--ecommerce-border);
+        }
+
+        .pf-variant-price {
+            background: var(--ecommerce-primary-soft);
+            color: var(--ecommerce-primary-dark);
+            border-radius: 12px;
+            padding: 14px;
+            font-size: 13px;
+        }
+
+        .pf-help-box {
+            background: var(--ecommerce-bg);
+            border: 1px solid var(--ecommerce-border-input);
+            border-radius: 12px;
+            color: var(--ecommerce-text-muted);
+            font-size: 12px;
+            line-height: 1.9;
+        }
+
+        .pf-btn-ghost {
+            background: var(--ecommerce-surface);
+            border: 1px solid var(--ecommerce-border-input);
+            color: var(--ecommerce-text-secondary);
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 500;
+            padding: 10px 18px;
+            transition: background .2s;
+        }
+
+        .pf-btn-ghost:hover {
+            background: var(--ecommerce-bg);
+        }
+
+        .pf-filter-dropdown {
+            background: var(--ecommerce-surface);
+            border: 1px solid var(--ecommerce-border-input);
+            border-radius: 12px;
+            box-shadow: var(--ecommerce-shadow-md);
+        }
+
+        .pf-filter-summary {
+            border: 1px solid var(--ecommerce-border-input);
+            background: var(--ecommerce-surface);
+            border-radius: 12px;
+            cursor: pointer;
+            list-style: none;
+        }
+
+        .pf-filter-summary:hover {
+            border-color: var(--ecommerce-sage);
+        }
+
+        .pf-selected-row {
+            border-bottom: 1px solid var(--ecommerce-border-light);
+        }
+
+        .pf-selected-row:last-child {
+            border-bottom: 0;
+        }
+
+        .pf-text-input-icon {
+            color: var(--ecommerce-primary);
         }
     </style>
 
     <!-- هدر -->
     <header class="max-w-7xl mx-auto mb-8">
         <div
-            class="bg-white rounded-2xl shadow-sm p-5 flex flex-wrap items-center justify-between gap-4 border border-slate-200">
+            class="pf-card p-5 flex flex-wrap items-center justify-between gap-4">
             <div class="flex items-center gap-3">
-                <div class="bg-indigo-100 p-2 rounded-xl">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-indigo-600" fill="none" viewBox="0 0 24 24"
+                <div class="pf-icon-box">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24"
                         stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round"
                             d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
                     </svg>
                 </div>
-                <h1 class="text-xl md:text-2xl font-bold text-slate-800">ساخت پک کتاب</h1>
+                <h1 class="text-xl md:text-2xl font-bold pf-text">ساخت پک محصول</h1>
             </div>
             <div class="flex items-center gap-3">
-                <span class="text-sm text-slate-500">تعداد انتخاب شده: <span id="selectedCount"
-                        class="font-bold text-indigo-600">0</span></span>
+                <span class="text-sm pf-text-muted">تعداد انتخاب شده: <span id="selectedCount"
+                        class="font-bold pf-text-input-icon">0</span></span>
                 <button type="button" id="headerSubmitBtn"
-                    class="bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2.5 rounded-xl text-sm font-medium transition-colors shadow-sm flex items-center gap-2">
+                    class="pf-btn-primary flex items-center gap-2">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
                         stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round"
@@ -270,9 +654,9 @@
 
         <!-- ستون فرم اطلاعات پک -->
         <div class="lg:col-span-1 space-y-6">
-            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 md:p-6">
-                <h2 class="text-lg font-bold text-slate-800 mb-5 flex items-center gap-2">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-indigo-600" fill="none"
+            <div class="pf-card p-5 md:p-6">
+                <h2 class="text-lg font-bold pf-text mb-5 flex items-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 pf-text-input-icon" fill="none"
                         viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round"
                             d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
@@ -282,80 +666,113 @@
 
                 <div class="space-y-5">
                     @csrf
+
+                    {{-- نمایش خطاهای اعتبارسنجی --}}
+                    @if ($errors->any())
+                        <div class="pf-error-box">
+                            <p class="mb-1 font-bold">پک ذخیره نشد:</p>
+                            <ul class="list-disc space-y-1 pr-5">
+                                @foreach ($errors->all() as $error)
+                                    <li>{{ $error }}</li>
+                                @endforeach
+                            </ul>
+                        </div>
+                    @endif
+
                     <!-- عنوان -->
                     <div>
-                        <label class="block text-sm font-medium text-slate-700 mb-1.5">عنوان پک <span
-                                class="text-rose-500">*</span></label>
-                        <input type="text" id="packTitle" name="title" required
-                            placeholder="مثلاً: پک کتاب‌های روانشناسی"
-                            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all text-sm">
-                    </div>
-                    <div>
-                        <label class="block text-sm font-medium text-slate-700 mb-1.5">تعداد <span
-                                class="text-rose-500">*</span></label>
-                        <input type="number" id="count" name="count" required
-                            placeholder="1"
-                            class="w-full px-4 in-fa py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all text-sm">
+                        <label class="pf-label">عنوان پک <span class="pf-danger-text">*</span></label>
+                        <input type="text" id="packTitle" name="title" value="{{ old('title') }}" required
+                            placeholder="مثلا پک لباسهای زمستانی"
+                            class="pf-input">
                     </div>
 
                     <!-- خلاصه -->
                     <div>
-                        <label class="block text-sm font-medium text-slate-700 mb-1.5">خلاصه</label>
+                        <label class="pf-label">خلاصه</label>
                         <textarea id="packSummary" name="summary" rows="2" placeholder="توضیح کوتاه درباره پک..."
-                            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all text-sm resize-none"></textarea>
+                            class="pf-input resize-none">{{ old('summary') }}</textarea>
+                    </div>
+                    <!-- وزن -->
+                    <div>
+                        <label class="pf-label">وزن (کیلو)</label>
+                        <input id="packWeight" name="weight" value="{{ old('weight', 1) }}" inputmode="decimal"
+                            class="pf-input in-fa">
+                    </div>
+                    <div>
+                        <label class="pf-label" for="packQuantity">تعداد</label>
+                        <div class="flex items-center gap-2">
+                            <button type="button" class="flex size-10 flex-none items-center justify-center rounded-xl bg-[#4C6B62] text-lg text-white hover:bg-[#3B554D]" onclick="calculatePackQuantity('+')" aria-label="افزایش تعداد">＋</button>
+                            <input type="number" min="0" step="1" id="packQuantity" name="quantity" value="{{ old('quantity', 1) }}" dir="ltr" class="pf-input in-fa text-center">
+                            <button type="button" class="flex size-10 flex-none items-center justify-center rounded-xl bg-[#4C6B62] text-lg text-white hover:bg-[#3B554D]" onclick="calculatePackQuantity('-')" aria-label="کاهش تعداد">−</button>
+                        </div>
+                        <p class="pf-hint mt-2">می‌توانید تعداد را با دکمه‌ها یا مستقیماً از طریق ورودی تغییر دهید.</p>
                     </div>
 
-
+                    <div class="flex items-center justify-between gap-3 rounded-xl bg-[#f8f9fb] p-3 mt-3">
+                        <span class="text-sm font-semibold text-[#465F56]">فعال بودن پکیج</span>
+                        <label for="is_active" class="pf-switch mb-0">
+                            <input type="checkbox" name="is_active" value="1" id="is_active" @checked($errors->any() ? old('is_active') : true)>
+                            <span></span><span></span>
+                        </label>
+                    </div>
+                    <div class="flex items-center justify-between gap-3 rounded-xl bg-[#f8f9fb] p-3 mt-3">
+                        <span class="text-sm font-semibold text-[#465F56]">نمایش در خانه</span>
+                        <label for="show_in_home" class="pf-switch mb-0">
+                            <input type="checkbox" name="show_in_home" value="1" id="show_in_home" @checked($errors->any() ? old('show_in_home') : false)>
+                            <span></span><span></span>
+                        </label>
+                    </div>
 
                     <!-- قیمت و تخفیف -->
                     <div class="grid grid-cols-2 gap-4">
                         <div>
-                            <label class="block text-sm font-medium text-slate-700 mb-1.5">قیمت (تومان)</label>
+                            <label class="pf-label">قیمت (تومان)</label>
                             <input type="number" id="packPrice" name="price" placeholder="۰"
-                                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all text-sm">
+                                class="pf-input in-fa">
                         </div>
                         <div>
-                            <label class="block text-sm font-medium text-slate-700 mb-1.5">تخفیف (٪)</label>
-                            <input type="number" id="packDiscount" name="discount" placeholder="۰"
-                                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all text-sm">
+                            <label class="pf-label">تخفیف (٪)</label>
+                            <input type="number" id="packDiscount" name="discount" value="{{ old('discount') }}" min="0" max="100" step="any" placeholder="۰"
+                                class="pf-input">
                         </div>
                     </div>
 
                     <!-- تصویر اصلی -->
                     <div>
-                        <label class="block text-sm font-medium text-slate-700 mb-1.5">تصویر اصلی</label>
+                        <label class="pf-label">تصویر اصلی</label>
                         <div id="mainImageDropzone"
-                            class="border-2 border-dashed border-slate-300 rounded-xl p-4 text-center hover:border-indigo-400 transition-colors cursor-pointer bg-slate-50 relative overflow-hidden">
+                            class="pf-dropzone p-4 text-center cursor-pointer relative overflow-hidden">
                             <input type="file" id="mainImageInput" name="main_image"
                                 accept="image/png, image/jpeg, image/jpg" class="hidden">
                             <div id="mainImagePreviewWrapper" class="hidden">
                                 <img id="mainImagePreview" src="" alt="پیش‌نمایش"
                                     class="w-full h-32 object-cover rounded-lg mb-2">
                                 <button type="button" id="removeMainImage"
-                                    class="text-xs text-rose-500 hover:text-rose-700 font-medium">
+                                    class="text-xs pf-danger-text font-medium">
                                     حذف تصویر
                                 </button>
                             </div>
                             <div id="mainImagePlaceholder">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 mx-auto text-slate-400 mb-2"
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 mx-auto pf-text-muted mb-2"
                                     fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
                                     <path stroke-linecap="round" stroke-linejoin="round"
                                         d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
                                 </svg>
-                                <p class="text-xs text-slate-500">برای آپلود کلیک کنید یا فایل را بکشید</p>
-                                <p class="text-xs text-slate-400 mt-1">PNG, JPG تا 5MB</p>
+                                <p class="text-xs pf-text-muted">برای آپلود کلیک کنید یا فایل را بکشید</p>
+                                <p class="text-xs pf-text-muted mt-1">PNG, JPG تا 5MB</p>
                             </div>
                         </div>
                     </div>
 
                     <!-- گالری تصاویر -->
                     <div>
-                        <label class="block text-sm font-medium text-slate-700 mb-1.5">گالری تصاویر</label>
+                        <label class="pf-label">گالری تصاویر</label>
                         <input type="file" id="galleryInput" name="gallery[]"
                             accept="image/png, image/jpeg, image/jpg" multiple class="hidden">
                         <div id="galleryContainer" class="flex flex-wrap gap-2">
                             <div id="addGalleryBtn"
-                                class="w-16 h-16 bg-slate-100 rounded-xl border border-slate-200 flex items-center justify-center text-slate-400 hover:bg-slate-200 transition-colors cursor-pointer">
+                                class="pf-gallery-item w-16 h-16 flex items-center justify-center pf-text-muted cursor-pointer">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none"
                                     viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
@@ -367,69 +784,164 @@
             </div>
 
             <!-- خلاصه پک -->
-            <div
-                class="bg-gradient-to-br from-indigo-50 to-white rounded-2xl shadow-sm border border-indigo-100 p-5 md:p-6">
-                <h3 class="text-md font-bold text-slate-800 mb-4 flex items-center gap-2">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-indigo-600" fill="none"
+            <div class="pf-summary-box p-5 md:p-6">
+                <h3 class="text-md font-bold pf-text mb-4 flex items-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 pf-text-input-icon" fill="none"
                         viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round"
                             d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
                     </svg>
                     خلاصه انتخاب‌ها
                 </h3>
-                <div id="selectedItemsList" class="space-y-2 text-sm text-slate-600">
-                    <p class="text-slate-400 italic text-center py-4">هنوز کتابی انتخاب نشده است</p>
+                <div id="selectedItemsList" class="space-y-2 text-sm pf-text-secondary">
+                    <p class="pf-text-muted italic text-center py-4">هنوز محصولی انتخاب نشده است</p>
                 </div>
-                <div class="mt-4 pt-4 border-t border-indigo-100 flex justify-between items-center">
-                    <span class="text-sm font-medium text-slate-700">مجموع قیمت کتاب‌ها:</span>
-                    <span id="totalPrice" class="font-bold text-indigo-700">۰ تومان</span>
+                <div class="mt-4 pt-4 pf-summary-total flex justify-between items-center">
+                    <span class="text-sm font-medium pf-text-secondary">مجموع قیمت محصولات:</span>
+                    <span id="totalPrice" class="font-bold pf-text-input-icon in-fa">۰ تومان</span>
                 </div>
             </div>
         </div>
 
         <!-- ستون انتخاب محصولات با MultiSelect -->
         <div class="lg:col-span-2">
-            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 md:p-6 h-full">
+            <div class="pf-card p-5 md:p-6 h-full">
                 <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
-                    <h2 class="text-lg font-bold text-slate-800 flex items-center gap-2">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-indigo-600" fill="none"
+                    <h2 class="text-lg font-bold pf-text flex items-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 pf-text-input-icon" fill="none"
                             viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                             <path stroke-linecap="round" stroke-linejoin="round"
                                 d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
                         </svg>
-                        انتخاب کتاب‌ها
+                        انتخاب محصولات
                     </h2>
-                    <span class="text-xs text-slate-400">با کلیک روی کتاب‌ها، آن‌ها را به پک اضافه کنید</span>
+                    <span class="text-xs pf-text-muted">با کلیک روی محصولات، آن‌ها را به پک اضافه کنید</span>
                 </div>
 
-                <select id="booksMultiSelect" class="w-full" name="product[]"
-                    data-placeholder="جستجو و انتخاب کتاب‌ها..." multiple data-multi-select>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
+
+                    <!-- فیلتر دسته‌بندی -->
+                    <div>
+                        <label class="pf-label">
+                            فیلتر دسته‌بندی
+                        </label>
+
+                        <details id="categoryFilterDetails" class="relative">
+                            <summary class="pf-filter-summary w-full px-4 py-3 text-sm pf-text-secondary flex justify-between items-center">
+                                <span id="categoryFilterLabel">انتخاب دسته‌بندی‌ها</span>
+                                <span>⌄</span>
+                            </summary>
+
+                            <div id="categoryFilterList"
+                                class="pf-filter-dropdown absolute top-full right-0 left-0 z-50 mt-2 max-h-64 overflow-y-auto p-3">
+                            </div>
+                        </details>
+                    </div>
+
+                    <!-- فیلتر برند -->
+                    <div>
+                        <label for="brandFilter" class="pf-label">
+                            فیلتر برند
+                        </label>
+
+                        <select id="brandFilter"
+                            class="pf-input">
+                            <option value="">همه برندها</option>
+
+                            @foreach ($brands as $brand)
+                                <option value="{{ $brand->id }}">
+                                    {{ $brand->title }}
+                                </option>
+                            @endforeach
+                        </select>
+                    </div>
+
+                </div>
+
+                {{-- name="product[]" --}}
+                <select id="booksMultiSelect" class="w-full" data-placeholder="جستجو و انتخاب محصولات..." multiple
+                    data-multi-select>
                     @foreach ($products as $product)
                         <option value="{{ $product->id }}"
-                            data-html="<strong>{{ $product->title }}</strong><small class='in-fa'> {{ number_format($product->primary_price ?? 0) }} تومان </small>">
+                            data-html="<strong>{{ $product->title }}</strong>
+                            @if (!isset($variableProducts[$product->id]))
+                                <small class='in-fa'>{{ number_format($product->primary_price ?? 0) }} تومان</small>
+                            @endif">
                             {{ $product->title }}
                         </option>
                     @endforeach
                 </select>
 
+                <div id="productItemsInputs"></div>
+
+                <div id="variantModal"
+                    class="fixed inset-0 z-[9999] hidden items-center justify-center pf-modal-backdrop p-4">
+
+                    <div class="w-full max-w-lg pf-modal overflow-hidden">
+
+                        <div class="flex items-center justify-between pf-modal-header p-5">
+                            <div>
+                                <h3 id="variantProductTitle" class="font-bold pf-text">
+                                    انتخاب ترکیب محصول
+                                </h3>
+                                <p class="mt-1 text-xs pf-text-muted">
+                                    ویژگی‌های موردنظر را به‌ترتیب انتخاب کنید.
+                                </p>
+                            </div>
+
+                            <button type="button" id="closeVariantModal"
+                                class="pf-text-muted hover:text-[#C65D6D] text-xl">
+                                &times;
+                            </button>
+                        </div>
+
+                        <div class="space-y-4 p-5">
+                            <div id="variantLevels" class="space-y-4"></div>
+
+                            <div id="variantPrice" class="hidden pf-variant-price">
+                            </div>
+                        </div>
+
+                        <div class="flex justify-end gap-3 pf-modal-footer p-5">
+                            <button type="button" id="cancelVariant"
+                                class="pf-btn-ghost">
+                                انصراف
+                            </button>
+
+                            <button type="button" id="confirmVariant"
+                                class="pf-btn-primary disabled:opacity-40"
+                                disabled>
+                                افزودن ترکیب
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+
                 <!-- راهنما و دکمه‌ها -->
                 <div
-                    class="mt-6 bg-slate-50 rounded-xl border border-slate-200 p-4 text-xs text-slate-500 leading-relaxed">
-                    <p class="mb-1"><span class="font-bold text-slate-700">راهنما:</span> روی باکس بالا کلیک کنید تا
-                        لیست کتاب‌ها باز شود. می‌توانید جستجو کنید، همه را انتخاب کنید یا هر کتاب را به صورت جداگانه تیک
+                    class="mt-6 pf-help-box p-4">
+                    <p class="mb-1"><span class="font-bold pf-text">راهنما:</span> روی باکس بالا کلیک کنید تا
+                        لیست محصولات باز شود. می‌توانید جستجو کنید، همه را انتخاب کنید یا هر محصول را به صورت جداگانه تیک
                         بزنید.</p>
-                    <p>کتاب‌های انتخاب شده در باکس نمایش داده می‌شوند و با کلیک روی ضربدر هر کدام، بدون باز کردن لیست،
+                    <p>محصولات انتخاب شده در باکس نمایش داده می‌شوند و با کلیک روی ضربدر هر کدام، بدون باز کردن لیست،
                         حذف می‌شوند.</p>
                 </div>
 
-                <!-- دکمه‌های عملیات -->
-                <div class="mt-6 flex flex-wrap justify-end gap-3 border-t border-slate-200 pt-5">
+                <!-- توضیحات -->
+                <div>
+                    <label class="pf-label">توضیحات کامل</label>
+                    <textarea id="editor" name="description" rows="4" placeholder="توضیحات مفصل درباره محتوا، ویژگی‌ها و..."
+                        class="pf-input resize-none">{{ old('description') }}</textarea>
+                </div>
+
+                <div class="mt-6 flex flex-wrap justify-end gap-3 border-t border-[#E9E2D9] pt-5">
                     <button type="button" id="clearSelectionBtn"
-                        class="px-5 py-2.5 rounded-xl border border-slate-300 text-slate-600 text-sm font-medium hover:bg-slate-50 transition-colors">
+                        class="pf-btn-ghost">
                         پاک کردن انتخاب‌ها
                     </button>
                     <button type="button" id="submitPackBtn"
-                        class="px-5 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700 transition-colors shadow-sm flex items-center gap-2">
+                        class="pf-btn-primary flex items-center gap-2">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
                             stroke="currentColor" stroke-width="2">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
@@ -437,28 +949,21 @@
                         ثبت نهایی پک
                     </button>
                 </div>
-
-                                    <!-- توضیحات -->
-                    <div>
-                        <label class="block text-sm font-medium text-slate-700 mb-1.5">توضیحات کامل</label>
-                        <textarea id="editor" name="description" rows="4"
-                            placeholder="توضیحات مفصل درباره محتوا، ویژگی‌ها و..."
-                            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all text-sm resize-none"></textarea>
-                    </div>
             </div>
         </div>
-        
+
     </form>
 
-    <script src="{{ asset('js/product.js') }}"></script>
+    <script src="{{ asset('js/packs.js') }}"></script>
     <!-- ===== اسکریپت MultiSelect ===== -->
     <script>
+        const variableProducts = @json($variableProducts);
         /* =========================================================
-               MultiSelect - Created by David Adams
-               https://codeshack.io/multi-select-dropdown-html-javascript/
-               Released under the MIT license
-               (with RTL header + Persian search modifications)
-               ========================================================= */
+                   MultiSelect - Created by David Adams
+                   https://codeshack.io/multi-select-dropdown-html-javascript/
+                   Released under the MIT license
+                   (with RTL header + Persian search modifications)
+                   ========================================================= */
         class MultiSelect {
             constructor(element, options = {}) {
                 let defaults = {
@@ -478,9 +983,15 @@
                     theme: 'auto',
                     required: false,
                     data: [],
-                    onChange: function() {},
-                    onSelect: function() {},
-                    onUnselect: function() {},
+                    onChange: function() {
+                        renderSelectedItems()
+                    },
+                    onSelect: function() {
+                        renderSelectedItems()
+                    },
+                    onUnselect: function() {
+                        renderSelectedItems()
+                    },
                     onMaxReached: function() {}
                 };
                 this.options = Object.assign(defaults, options);
@@ -494,7 +1005,8 @@
                 this._isBatching = false;
                 for (const prop in this.selectElement.dataset) {
                     if (this.options[prop] !== undefined) {
-                        if (typeof this.options[prop] === 'boolean' || this.selectElement.dataset[prop] === 'true' || this
+                        if (typeof this.options[prop] === 'boolean' || this.selectElement.dataset[prop] === 'true' ||
+                            this
                             .selectElement.dataset[prop] === 'false') {
                             this.options[prop] = this.selectElement.dataset[prop] === 'true';
                         } else {
@@ -568,6 +1080,73 @@
                     .trim();
             }
 
+            _variableTreeHTML(features, productId, path = []) {
+                if (!Array.isArray(features) || !features.length) return '';
+
+                let html = '';
+
+                features.forEach(feature => {
+                    (feature.values || []).forEach(value => {
+                        const isColor = feature.name === 'رنگ';
+                        const nextPath = [...path, {
+                            feature: feature.name || '',
+                            value: value.name || ''
+                        }];
+
+                        const children = value.children || [];
+
+                        if (children.length) {
+                            html += this._variableTreeHTML(children, productId, nextPath);
+                            return;
+                        }
+
+                        const price = Number(value.special_price || value.original_price || 0);
+
+                        const pathText = nextPath.map(item => {
+                            return `${item.feature}: ${item.value}`;
+                        }).join(' / ');
+
+                        const pathHTML = nextPath.map(item => {
+                            if (item.feature === 'رنگ') {
+                                return `
+                                    <span class="inline-flex items-center gap-2">
+                                        <span>${this._escapeHTML(item.feature)}:</span>
+                                        <span
+                                            class="inline-block w-4 h-4 rounded-full border border-gray-300"
+                                            style="background-color: ${this._escapeHTML(item.value)}"
+                                            title="${this._escapeHTML(item.value)}"
+                                        ></span>
+                                    </span>
+                                `;
+                            }
+
+                            return `${this._escapeHTML(item.feature)}: ${this._escapeHTML(item.value)}`;
+                        }).join(' / ');
+                        const selected = selectedItems.some(item =>
+                            String(item.product_id) === String(productId) &&
+                            String(item.product_feature_value_id) === String(value.id)
+                        );
+
+                        html += `
+                            <div class="multi-select-variant-option${selected ? ' is-selected' : ''}"
+                                data-product-id="${this._escapeHTML(productId)}"
+                                data-value-id="${this._escapeHTML(value.id)}"
+                                data-path="${this._escapeHTML(JSON.stringify(nextPath))}"
+                                data-price="${price}"
+                                data-search="${this._escapeHTML(pathText)}">
+                                <span class="multi-select-variant-main">
+                                    <input type="checkbox" class="multi-select-variant-checkbox" ${selected ? 'checked' : ''} tabindex="-1">
+                                    <span class="multi-select-variant-path">${pathHTML}</span>
+                                </span>
+                                <span class="multi-select-variant-price">${price.toLocaleString('en-US')} تومان</span>
+                            </div>
+                        `;
+                    });
+                });
+
+                return html;
+            }
+
             _template() {
                 let optionsHTML = '';
                 let groupedData = {};
@@ -596,11 +1175,29 @@
                                 <span class="multi-select-option-text">${item.html ? item.html : this._escapeHTML(item.text)}</span>
                             </div>
                         `;
+
+                        const productId = String(item.value);
+                        const variableProduct = variableProducts[productId];
+
+                        if (variableProduct) {
+                            const parentOption = optionsHTML.lastIndexOf('<div class="multi-select-option');
+                            const parentEnd = optionsHTML.indexOf('>', parentOption);
+                            if (parentOption !== -1 && parentEnd !== -1) {
+                                optionsHTML = optionsHTML.slice(0, parentOption) +
+                                    optionsHTML.slice(parentOption, parentEnd).replace('multi-select-option', 'multi-select-option is-variable-parent') +
+                                    optionsHTML.slice(parentEnd);
+                            }
+
+                            optionsHTML += this._variableTreeHTML(
+                                variableProduct.features || [],
+                                productId
+                            );
+                        }
                     });
                 }
                 let selectAllHTML = '';
                 if (this.options.selectAll) {
-                    let enabledData = this.data.filter(d => !d.disabled);
+                    let enabledData = this.data.filter(d => !d.disabled && !variableProducts[String(d.value)]);
                     let allSelected = enabledData.length > 0 && enabledData.every(d => d.selected);
                     selectAllHTML = `<div class="multi-select-all${allSelected ? ' multi-select-selected' : ''}" role="option" tabindex="-1">
                         <span class="multi-select-option-radio"></span>
@@ -636,7 +1233,6 @@
                     } else {
                         headerElement.classList.add('multi-select-header-active');
                         this.element.setAttribute('aria-expanded', 'true');
-                        // ریست کردن جستجو و فوکوس روی input هنگام باز شدن
                         if (this.options.search) {
                             const searchInput = this.element.querySelector('.multi-select-search');
                             if (searchInput) {
@@ -654,6 +1250,8 @@
                         let dataItem = this.data.find(d => String(d.value) === String(option.dataset
                             .value));
                         if (!dataItem || dataItem.disabled) return;
+                        const productId = String(option.dataset.value);
+                        if (variableProducts[productId]) return;
                         let selected = true;
                         if (!option.classList.contains('multi-select-selected')) {
                             if (this.options.max && this.selectedValues.length >= this.options.max) {
@@ -663,6 +1261,7 @@
                             option.classList.add('multi-select-selected');
                             option.setAttribute('aria-selected', 'true');
                             dataItem.selected = true;
+                            console.log('Selected product:', this.data.filter(item => item.selected));
                         } else {
                             option.classList.remove('multi-select-selected');
                             option.setAttribute('aria-selected', 'false');
@@ -676,8 +1275,7 @@
                                 if (this.options.search) {
                                     this.element.querySelector('.multi-select-search').value = '';
                                     this.element.querySelectorAll(
-                                        '.multi-select-option, .multi-select-group').forEach(opt => opt
-                                        .classList.remove('multi-select-hidden'));
+                                        '.multi-select-option, .multi-select-group, .multi-select-variant-option').forEach(opt => opt.classList.remove('multi-select-hidden'));
                                 }
                                 toggleDropdown(true);
                             }
@@ -694,6 +1292,43 @@
                     };
                 });
 
+                this.element.querySelectorAll('.multi-select-variant-option').forEach(variantOption => {
+                    variantOption.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        const productId = String(variantOption.dataset.productId);
+                        const valueId = String(variantOption.dataset.valueId);
+                        const existingIndex = selectedItems.findIndex(item =>
+                            String(item.product_id) === productId &&
+                            String(item.product_feature_value_id) === valueId
+                        );
+
+                        if (existingIndex !== -1) {
+                            selectedItems.splice(existingIndex, 1);
+                        } else {
+                            const path = JSON.parse(variantOption.dataset.path || '[]');
+                            selectedItems.push({
+                                product_id: productId,
+                                product_feature_value_id: valueId,
+                                title: variableProducts[productId].title,
+                                attributes: path,
+                                price: Number(variantOption.dataset.price || 0),
+                                weight: Number(
+                                    findVariantWeight(variableProducts[productId].features, valueId) ??
+                                    variableProducts[productId].weight ?? 0
+                                ) || 0,
+                                quantity: 1
+                            });
+                        }
+
+                        const isSelected = existingIndex === -1;
+                        variantOption.classList.toggle('is-selected', isSelected);
+                        const checkbox = variantOption.querySelector('.multi-select-variant-checkbox');
+                        if (checkbox) checkbox.checked = isSelected;
+                        renderSelectedItems();
+                        this._updateSelectAll();
+                    });
+                });
+
                 this.element.querySelectorAll('.multi-select-group').forEach(groupEl => {
                     groupEl.onclick = (e) => {
                         e.stopPropagation();
@@ -707,7 +1342,7 @@
                                     'multi-select-hidden')) {
                                 let dataItem = this.data.find(d => String(d.value) === String(option
                                     .dataset.value));
-                                if (dataItem && !dataItem.disabled && ((!isSelected && !dataItem
+                                if (dataItem && !dataItem.disabled && !variableProducts[String(dataItem.value)] && ((!isSelected && !dataItem
                                         .selected) || (isSelected && dataItem.selected))) {
                                     if (this.options.max && this.selectedValues.length >= this
                                         .options.max && !isSelected) {
@@ -737,20 +1372,37 @@
                         const searchValue = this._normalizeText(search.value);
                         let visibleCount = 0;
 
-                        // 1) فیلتر آپشن‌ها
-                        this.element.querySelectorAll('.multi-select-option').forEach(option => {
-                            const textEl = option.querySelector('.multi-select-option-text');
-                            const optionText = this._normalizeText(textEl ? textEl.textContent : '');
-
-                            if (!searchValue || optionText.includes(searchValue)) {
+                        this.element.querySelectorAll('.multi-select-variant-option').forEach(option => {
+                            const text = this._normalizeText(option.dataset.search || option.textContent);
+                            if (!searchValue || text.includes(searchValue)) {
                                 option.classList.remove('multi-select-hidden');
-                                visibleCount++;
+                                if (searchValue) visibleCount++;
                             } else {
                                 option.classList.add('multi-select-hidden');
                             }
                         });
 
-                        // 2) فیلتر گروه‌ها
+                        this.element.querySelectorAll('.multi-select-option').forEach(option => {
+                            const textEl = option.querySelector('.multi-select-option-text');
+                            const optionText = this._normalizeText(textEl ? textEl.textContent : '');
+                            const productId = String(option.dataset.value);
+                            const matchingTreeNode = Array.from(
+                                this.element.querySelectorAll(`.multi-select-variant-option[data-product-id="${CSS.escape(productId)}"]`)
+                            ).some(node => !node.classList.contains('multi-select-hidden'));
+
+                            if (!searchValue || optionText.includes(searchValue) || matchingTreeNode) {
+                                option.classList.remove('multi-select-hidden');
+                                visibleCount++;
+                            } else {
+                                option.classList.add('multi-select-hidden');
+                            }
+
+                            if (searchValue && optionText.includes(searchValue)) {
+                                this.element.querySelectorAll(`.multi-select-variant-option[data-product-id="${CSS.escape(productId)}"]`)
+                                    .forEach(node => node.classList.remove('multi-select-hidden'));
+                            }
+                        });
+
                         this.element.querySelectorAll('.multi-select-group').forEach(group => {
                             const groupName = group.dataset.group || '';
                             const groupText = this._normalizeText(group.querySelector(
@@ -780,7 +1432,6 @@
                             }
                         });
 
-                        // 3) دکمه "انتخاب همه" هنگام جستجو مخفی شود
                         const selectAllBtn = this.element.querySelector('.multi-select-all');
                         if (selectAllBtn) {
                             if (searchValue) {
@@ -790,7 +1441,6 @@
                             }
                         }
 
-                        // 4) پیام "نتیجه‌ای یافت نشد"
                         if (noResultEl) {
                             noResultEl.style.display = (searchValue && visibleCount === 0) ?
                                 'block' : 'none';
@@ -808,35 +1458,68 @@
 
                 if (this.options.selectAll) {
                     let selectAllButton = this.element.querySelector('.multi-select-all');
+
                     selectAllButton.onclick = (e) => {
                         e.stopPropagation();
+
                         if (this.element.classList.contains('disabled')) return;
-                        let isSelected = selectAllButton.classList.contains('multi-select-selected');
-                        let hitMax = false;
+
+                        const isSelected = selectAllButton.classList.contains('multi-select-selected');
+
                         this._isBatching = true;
+
                         this.element.querySelectorAll('.multi-select-option').forEach(option => {
-                            if (!option.classList.contains('multi-select-hidden')) {
-                                let dataItem = this.data.find(d => String(d.value) === String(option
-                                    .dataset.value));
-                                if (dataItem && !dataItem.disabled && ((!isSelected && !dataItem
-                                        .selected) || (isSelected && dataItem.selected))) {
-                                    if (this.options.max && this.selectedValues.length >= this
-                                        .options.max && !isSelected) {
-                                        hitMax = true;
-                                        return;
-                                    }
-                                    option.click();
-                                }
+
+                            if (
+                                option.classList.contains('multi-select-hidden') ||
+                                option.classList.contains('multi-select-filter-hidden')
+                            ) return;
+
+                            const productId = String(option.dataset.value);
+
+                            const dataItem = this.data.find(
+                                d => String(d.value) === productId
+                            );
+
+                            if (
+                                !dataItem ||
+                                dataItem.disabled ||
+                                variableProducts[productId]
+                            ) return;
+
+                            if (!isSelected && !dataItem.selected) {
+                                option.click();
+                            } else if (isSelected && dataItem.selected) {
+                                option.click();
                             }
                         });
+
+                        this.element.querySelectorAll('.multi-select-variant-option').forEach(option => {
+
+                            if (
+                                option.classList.contains('multi-select-hidden') ||
+                                option.classList.contains('multi-select-filter-hidden')
+                            ) return;
+
+                            const variantSelected = option.classList.contains('is-selected');
+
+                            if (!isSelected && !variantSelected) {
+                                option.click();
+                            } else if (isSelected && variantSelected) {
+                                option.click();
+                            }
+                        });
+
                         this._isBatching = false;
+
                         this._updateSelected();
                         this._syncOriginalSelect();
+
                         if (this.options.closeListOnItemSelect) {
                             toggleDropdown(true);
                         }
-                        if (hitMax) this.options.onMaxReached(this.options.max);
                     };
+
                 }
                 if (this.selectElement.id) {
                     if (this.labelClickHandler) {
@@ -960,19 +1643,53 @@
 
             _updateSelectAll() {
                 if (!this.options.selectAll) return;
+
                 const selectAllBtn = this.element.querySelector('.multi-select-all');
-                if (selectAllBtn) {
-                    const enabledData = this.data.filter(d => !d.disabled);
-                    const allSelected = enabledData.length > 0 && enabledData.every(d => d.selected);
-                    if (allSelected) selectAllBtn.classList.add('multi-select-selected');
-                    else selectAllBtn.classList.remove('multi-select-selected');
-                }
+
+                if (!selectAllBtn) return;
+
+                const staticOptions = Array.from(
+                    this.element.querySelectorAll('.multi-select-option')
+                ).filter(option => {
+                    const productId = String(option.dataset.value);
+
+                    return (
+                        !variableProducts[productId] &&
+                        !option.classList.contains('multi-select-hidden') &&
+                        !option.classList.contains('multi-select-filter-hidden')
+                    );
+                });
+
+                const staticSelected = staticOptions.every(option => {
+                    const dataItem = this.data.find(
+                        d => String(d.value) === String(option.dataset.value)
+                    );
+
+                    return dataItem && dataItem.selected;
+                });
+
+                const variantOptions = Array.from(
+                    this.element.querySelectorAll('.multi-select-variant-option')
+                ).filter(option => (
+                    !option.classList.contains('multi-select-hidden') &&
+                    !option.classList.contains('multi-select-filter-hidden')
+                ));
+
+                const variantsSelected = variantOptions.every(option =>
+                    option.classList.contains('is-selected')
+                );
+
+                const hasOptions = staticOptions.length > 0 || variantOptions.length > 0;
+
+                const allSelected = hasOptions && staticSelected && variantsSelected;
+
+                selectAllBtn.classList.toggle('multi-select-selected', allSelected);
             }
 
             _updateGroups() {
                 this.element.querySelectorAll('.multi-select-group').forEach(groupEl => {
                     const groupName = groupEl.dataset.group;
-                    const enabledItems = this.data.filter(d => d.group === groupName && !d.disabled);
+                    const enabledItems = this.data.filter(d => d.group === groupName && !d.disabled && !variableProducts[String(d.value)]);
                     if (enabledItems.length > 0 && enabledItems.every(d => d.selected)) {
                         groupEl.classList.add('multi-select-selected');
                     } else {
@@ -1223,7 +1940,7 @@
             selectAll() {
                 let changed = false;
                 this.data.forEach(item => {
-                    if (!item.selected && !item.disabled) {
+                    if (!item.selected && !item.disabled && !variableProducts[String(item.value)]) {
                         item.selected = true;
                         changed = true;
                     }
@@ -1293,26 +2010,35 @@
         }
 
         /* =========================================================
-           راه‌اندازی MultiSelect برای کتاب‌ها
+           راه‌اندازی MultiSelect برای محصولات
            ========================================================= */
         const booksData = {
             @foreach ($products as $product)
                 '{{ $product->id }}': {
-                    title: '{{ addslashes($product->title) }}',
-                    price: {{ $product->primary_price ?? 0 }}
+                    title: @json($product->title),
+                    price: @json((float) ($product->primary_price ?? 0)),
+                    weight: @json((float) ($product->weight ?? 0))
                 },
             @endforeach
         };
+
+        const productsFilterData = {
+            @foreach ($products as $product)
+                '{{ $product->id }}': {
+                    categories: @json($product->categories->pluck('id')->map(fn($id) => (string) $id)->values()),
+                    brand_id: @json((string) ($product->brand_id ?? ''))
+                },
+            @endforeach
+        };
+
+        const categoriesData = @json($categories);
 
         const selectedCountSpan = document.getElementById('selectedCount');
         const selectedItemsList = document.getElementById('selectedItemsList');
         const totalPriceSpan = document.getElementById('totalPrice');
 
-        function formatPrice(price) {
-            return price.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
-        }
-
-        function updateSummary(selectedValues) {
+        function updateSummary(selectedValues = []) {
+            selectedValues = Array.isArray(selectedValues) ? selectedValues : [];
             const selected = selectedValues
                 .filter(v => booksData[v])
                 .map(v => ({
@@ -1327,17 +2053,18 @@
 
             if (selected.length === 0) {
                 selectedItemsList.innerHTML =
-                    '<p class="text-slate-400 italic text-center py-4">هنوز کتابی انتخاب نشده است</p>';
+                    '<p class="pf-text-muted italic text-center py-4">هنوز محصولی انتخاب نشده است</p>';
             } else {
                 selectedItemsList.innerHTML = selected.map(item => `
-                    <div class="flex justify-between items-center py-1.5 border-b border-slate-100 last:border-0">
-                        <span class="text-slate-700">${item.title}</span>
-                        <span class="font-medium text-indigo-600">${formatPrice(item.price)} تومان</span>
+                    <div class="pf-selected-row flex justify-between items-center py-1.5">
+                        <span class="pf-text-secondary">${item.title}</span>
+                        <span class="font-medium pf-text-input-icon">${formatPrice(item.price)} تومان</span>
                     </div>
                 `).join('');
             }
 
             totalPriceSpan.textContent = formatPrice(total) + ' تومان';
+            renderSelectedItems()
         }
 
         const booksMultiSelectEl = document.querySelector('#booksMultiSelect');
@@ -1345,30 +2072,146 @@
 
         if (booksMultiSelectEl) {
             booksMultiSelect = new MultiSelect(booksMultiSelectEl, {
-                placeholder: 'جستجو و انتخاب کتاب‌ها...',
+                placeholder: 'جستجو و انتخاب محصولات...',
                 search: true,
                 selectAll: true,
                 listAll: true,
                 closeListOnItemSelect: false,
                 onChange: function() {
-                    updateSummary(this.selectedValues);
+                    updateSummary(booksMultiSelect.selectedValues);
                 },
                 onSelect: function() {
-                    updateSummary(this.selectedValues);
+                    updateSummary(booksMultiSelect.selectedValues);
                 },
                 onUnselect: function() {
-                    updateSummary(this.selectedValues);
+                    updateSummary(booksMultiSelect.selectedValues);
                 }
             });
 
             updateSummary(booksMultiSelect.selectedValues);
         }
 
+        const categoryFilterList = document.getElementById('categoryFilterList');
+        const categoryFilterLabel = document.getElementById('categoryFilterLabel');
+        const brandFilter = document.getElementById('brandFilter');
+
+        const selectedCategoryIds = new Set();
+
+        function renderCategoryFilters(categories, level = 0) {
+
+            categories.forEach(category => {
+
+                const wrapper = document.createElement('div');
+
+                wrapper.style.paddingRight = `${level * 18}px`;
+
+                const label = document.createElement('label');
+
+                label.className = 'flex items-center gap-2 py-2 text-sm pf-text-secondary cursor-pointer';
+
+                const checkbox = document.createElement('input');
+
+                checkbox.type = 'checkbox';
+                checkbox.value = category.id;
+                checkbox.className = 'category-filter-checkbox accent-[#4C6B62]';
+
+                checkbox.addEventListener('change', function () {
+
+                    if (this.checked) {
+                        selectedCategoryIds.add(String(this.value));
+                    } else {
+                        selectedCategoryIds.delete(String(this.value));
+                    }
+
+                    updateCategoryFilterLabel();
+                    applyProductFilters();
+
+                });
+
+                const title = document.createElement('span');
+                title.textContent = category.title;
+
+                label.appendChild(checkbox);
+                label.appendChild(title);
+
+                wrapper.appendChild(label);
+                categoryFilterList.appendChild(wrapper);
+
+                if (category.children && category.children.length) {
+                    renderCategoryFilters(category.children, level + 1);
+                }
+
+            });
+
+        }
+
+        function updateCategoryFilterLabel() {
+
+            if (selectedCategoryIds.size === 0) {
+                categoryFilterLabel.textContent = 'انتخاب دسته‌بندی‌ها';
+            } else {
+                categoryFilterLabel.textContent =
+                    `${selectedCategoryIds.size} دسته انتخاب شده`;
+            }
+
+        }
+
+        function applyProductFilters() {
+
+            const selectedBrandId = String(brandFilter.value || '');
+
+            document.querySelectorAll(
+                '#ms-booksMultiSelect .multi-select-option'
+            ).forEach(option => {
+
+                const productId = String(option.dataset.value);
+
+                const product = productsFilterData[productId];
+
+                if (!product) return;
+
+                const categoryMatch =
+                    selectedCategoryIds.size === 0 ||
+                    product.categories.some(id => selectedCategoryIds.has(String(id)));
+
+                const brandMatch =
+                    selectedBrandId === '' ||
+                    String(product.brand_id) === selectedBrandId;
+
+                const visible = categoryMatch && brandMatch;
+
+                option.classList.toggle(
+                    'multi-select-filter-hidden',
+                    !visible
+                );
+
+                document.querySelectorAll(
+                    `.multi-select-variant-option[data-product-id="${CSS.escape(productId)}"]`
+                ).forEach(variant => {
+
+                    variant.classList.toggle(
+                        'multi-select-filter-hidden',
+                        !visible
+                    );
+
+                });
+
+            });
+
+        }
+
+        brandFilter.addEventListener('change', applyProductFilters);
+
+        renderCategoryFilters(categoriesData);
+
         document.getElementById('clearSelectionBtn')?.addEventListener('click', () => {
+            selectedItems.length = 0;
+
             if (booksMultiSelect) {
                 booksMultiSelect.deselectAll();
-                updateSummary([]);
             }
+
+            renderSelectedItems();
         });
 
         /* =========================================================
@@ -1397,7 +2240,7 @@
                 mainImageDropzone.addEventListener(eventName, (e) => {
                     e.preventDefault();
                     e.stopPropagation();
-                    mainImageDropzone.classList.add('border-indigo-500', 'bg-indigo-50');
+                    mainImageDropzone.classList.add('pf-dropzone-active');
                 });
             });
 
@@ -1405,7 +2248,7 @@
                 mainImageDropzone.addEventListener(eventName, (e) => {
                     e.preventDefault();
                     e.stopPropagation();
-                    mainImageDropzone.classList.remove('border-indigo-500', 'bg-indigo-50');
+                    mainImageDropzone.classList.remove('pf-dropzone-active');
                 });
             });
 
@@ -1447,13 +2290,12 @@
             }
         }
 
-        // --- گالری تصاویر (با DataTransfer برای نگه‌داشتن فایل‌ها) ---
+        // --- گالری تصاویر ---
         const galleryInput = document.getElementById('galleryInput');
         const galleryContainer = document.getElementById('galleryContainer');
         const addGalleryBtn = document.getElementById('addGalleryBtn');
 
         if (galleryInput && galleryContainer && addGalleryBtn) {
-            // نگه‌داری فایل‌های انتخاب‌شده در این آبجکت
             let galleryFiles = new DataTransfer();
 
             addGalleryBtn.addEventListener('click', () => {
@@ -1464,7 +2306,6 @@
                 const newFiles = Array.from(e.target.files);
 
                 newFiles.forEach(file => {
-                    // اعتبارسنجی
                     if (!file.type.match('image/(png|jpeg|jpg)')) {
                         alert('فقط فرمت‌های PNG و JPG مجاز هستند.');
                         return;
@@ -1474,20 +2315,17 @@
                         return;
                     }
 
-                    // افزودن فایل به DataTransfer
                     galleryFiles.items.add(file);
 
-                    // ساخت پیش‌نمایش
                     const reader = new FileReader();
                     reader.onload = (ev) => {
                         const wrapper = document.createElement('div');
-                        wrapper.className =
-                            'w-16 h-16 bg-slate-100 rounded-xl border border-slate-200 overflow-hidden relative group';
-                        // برای شناسایی یکتا در زمان حذف
-                        wrapper.dataset.fileName = file.name + '_' + file.size + '_' + file.lastModified;
+                        wrapper.className = 'pf-gallery-item w-16 h-16';
+                        wrapper.dataset.fileName = file.name + '_' + file.size + '_' + file
+                        .lastModified;
                         wrapper.innerHTML = `
                             <img src="${ev.target.result}" alt="گالری" class="w-full h-full object-cover">
-                            <button type="button" class="absolute top-0 right-0 bg-rose-500 text-white rounded-full p-0.5 text-xs opacity-0 group-hover:opacity-100 transition-opacity remove-gallery-item">
+                            <button type="button" class="pf-gallery-remove remove-gallery-item opacity-0 group-hover:opacity-100 transition-opacity">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
                                 </svg>
@@ -1496,15 +2334,14 @@
 
                         galleryContainer.insertBefore(wrapper, addGalleryBtn);
 
-                        // حذف آیتم از DOM + حذف از DataTransfer
                         wrapper.querySelector('.remove-gallery-item').addEventListener('click', () => {
                             const uniqueId = wrapper.dataset.fileName;
                             wrapper.remove();
 
-                            // ساخت DataTransfer جدید بدون این فایل
                             const newDT = new DataTransfer();
                             Array.from(galleryFiles.files).forEach(f => {
-                                const fId = f.name + '_' + f.size + '_' + f.lastModified;
+                                const fId = f.name + '_' + f.size + '_' + f
+                                .lastModified;
                                 if (fId !== uniqueId) {
                                     newDT.items.add(f);
                                 }
@@ -1516,9 +2353,22 @@
                     reader.readAsDataURL(file);
                 });
 
-                // مهم‌ترین خط: فایل‌های ذخیره‌شده را به input برمی‌گردانیم
                 galleryInput.files = galleryFiles.files;
             });
+        }
+
+        // کنترل تعداد پک با دکمه‌های افزایش و کاهش
+        function calculatePackQuantity(state) {
+            const quantity = document.getElementById('packQuantity');
+            if (!quantity) return;
+
+            const current = Math.max(0, parseInt(toLatinDigits(quantity.value), 10) || 0);
+            quantity.value = state === '+'
+                ? current + 1
+                : Math.max(0, current - 1);
+
+            quantity.dispatchEvent(new Event('input', { bubbles: true }));
+            quantity.dispatchEvent(new Event('change', { bubbles: true }));
         }
 
         /* =========================================================
@@ -1532,14 +2382,17 @@
                 return;
             }
             const selectedBooks = booksMultiSelect ? booksMultiSelect.selectedValues : [];
-            if (selectedBooks.length === 0) {
-                alert('لطفاً حداقل یک کتاب برای پک انتخاب کنید.');
+            if (selectedBooks.length === 0 && selectedItems.length === 0) {
+                alert('لطفاً حداقل یک محصول برای پک انتخاب کنید.');
                 return;
             }
 
-            // دیباگ: نمایش تعداد فایل‌های گالری
-            console.log('تعداد فایل‌های گالری:', galleryInput.files.length);
-            console.log('فایل‌های گالری:', galleryInput.files);
+            syncRichEditors();
+
+            ['packWeight', 'packQuantity', 'packPrice', 'packDiscount'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.value = toLatinDigits(el.value);
+            });
 
             document.getElementById('packForm').submit();
         }
@@ -1553,5 +2406,60 @@
             e.preventDefault();
             submitPackForm();
         });
+
+        function toLatinDigits(str) {
+            return String(str ?? '')
+                .replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d))
+                .replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))
+                .replace(/[٫]/g, '.')
+                .replace(/[٬،,]/g, '');
+        }
+
+        function syncRichEditors() {
+            try {
+                if (window.CKEDITOR && CKEDITOR.instances) {
+                    Object.values(CKEDITOR.instances).forEach(i => i.updateElement());
+                }
+                if (window.tinymce) tinymce.triggerSave();
+                if (window.editor && typeof window.editor.getData === 'function') {
+                    const ta = document.getElementById('editor');
+                    if (ta) ta.value = window.editor.getData();
+                }
+            } catch (err) {
+                console.error('sync editor failed', err);
+            }
+        }
+
+        function findVariantWeight(features, valueId) {
+
+            for (const feature of features || []) {
+
+                for (const value of feature.values || []) {
+
+                    if (String(value.id) === String(valueId)) {
+                        return value.weight;
+                    }
+
+                    const result = findVariantWeight(value.children, valueId);
+
+                    if (result !== undefined) {
+                        return result;
+                    }
+                }
+            }
+
+            return undefined;
+        }
     </script>
+    <script>
+        // بستن فقط منوی فیلتر دسته‌بندی با کلیک بیرون از آن
+        document.addEventListener('pointerdown', function (event) {
+            const categoryDetails = document.getElementById('categoryFilterDetails');
+
+            if (categoryDetails && categoryDetails.open && !categoryDetails.contains(event.target)) {
+                categoryDetails.open = false;
+            }
+        }, true);
+    </script>
+    <script src="{{ asset('js/product.js') }}"></script>
 @endsection

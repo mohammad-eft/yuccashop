@@ -14,8 +14,12 @@ class orders extends Model
         'description',
         'receipt',
         'onlinePayment',
+        'total_weight',
+        'cost',
+        'discuntCode_id',
         'date',
-        'time'
+        'time',
+        'shipping_cost',
     ];
     public function user(){
         return $this->belongsTo(User::class);
@@ -26,4 +30,9 @@ class orders extends Model
     public function state(){
         return $this->belongsTo(order_status::class, 'order_status_id');
     }
+    
+    public function address(){
+        return $this->belongsTo(address::class);
+    }
 }
+    

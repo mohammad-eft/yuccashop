@@ -16,12 +16,11 @@ return new class extends Migration
             $table->string('title');
             $table->longText('description')->nullable();
             $table->string('summary')->nullable();
-            $table->integer('primary_price')->nullable();
-            $table->integer('secondary_price')->nullable();
+            $table->bigInteger('primary_price')->nullable();
+            $table->bigInteger('secondary_price')->nullable();
             $table->integer('count');
+            $table->string('weight')->nullable();
             $table->boolean('show_in_home')->default(false);
-            $table->string('writer')->nullable();
-            $table->string('publication')->nullable();
             $table->timestamps();
         });
     }

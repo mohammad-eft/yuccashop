@@ -1,5 +1,3 @@
-//! new codes
-//! home page
 
 ////////
 let servis_pup_up_hover = document.querySelectorAll('.servis_pup_up_hover')
@@ -73,7 +71,7 @@ let gallery_product_item = document.querySelectorAll('.gallery_product_item')
 gallery_product_item.forEach((item) => {
     item.addEventListener('click', function () {
         let src_img_gallery = item.getAttribute('src')
-        gallery_product_primary.setAttribute('src', src_img_gallery)
+        gallery_product_primary.setAttribute('src', (src_img_gallery !== '' ? src_img_gallery : 'default.png'))
     })
 })
 
@@ -91,50 +89,6 @@ function number_order(item) {
         number_order_item.setAttribute('value', minez_value)
     }
 }
-
-//! category children on menu mr.olyafam
-// let mainCats = document.querySelectorAll('.mainCat')
-// mainCats.forEach((cat) => {
-//     cat.addEventListener('click', () => {
-//         mainCats.forEach((el) => {
-//             el.classList.remove('bg-[var(--background)]', 'border-[var(--gold)]')
-//             el.children[0].children[0].classList.remove('text-[var(--gold)]')
-//             el.children[0].children[0].classList.add('text-[var(--text)]')
-//             el.children[1].children[0].classList.remove('fill-[var(--gold)]')
-//             el.children[1].children[0].classList.add('fill-[var(--text)]')
-//         })
-//         cat.classList.add('bg-[var(--background)]', 'border-[var(--gold)]')
-//         cat.children[0].children[0].classList.remove('text-[var(--text)]')
-//         cat.children[0].children[0].classList.add('text-[var(--gold)]')
-//         cat.children[1].children[0].classList.remove('fill-[var(--text)]')
-//         cat.children[1].children[0].classList.add('fill-[var(--gold)]')
-//         let id = cat.getAttribute('id')
-//         fetchSubCats(id)
-//     })
-// })
-
-
-// function fetchSubCats(id) {
-//     $.ajaxSetup({
-//         headers: {
-//             'X-CSRF-TOKEN': csrfToken
-//         }
-//     })
-//     $.ajax({
-//         url: route,
-//         type: "POST",
-//         dataType: "json",
-//         data: {
-//             'catId': id,
-//         },
-//         success: function (data) {
-//             console.log(data);
-//         },
-//         error: function () {
-//             alert('error')
-//         }
-//     })
-// }
 
 let filter_product_list = document.querySelectorAll('.filter_product_list')
 filter_product_list.forEach((item) => {
@@ -172,23 +126,23 @@ modals.forEach(modal => {
     }, 3000)
 })
 
-
 // let headerMenu = document.getElementById('headerMenu')
 // let topBanner = document.getElementById('topBanner')
 // let main = document.getElementById('main')
 // let header = document.querySelector('header')
 // let mt = 'lg:mt-[' + topBanner.clientHeight + 'px]'
 // headerMenu.classList.add(mt)
-// main.classList.add('lg:mt-[' + (parseInt(header.clientHeight)) +80+ 'px]', 'mt-[' + headerMenu.clientHeight + 'px]')
+// let margintop = parseInt(headerMenu.clientHeight)+40
+// main.classList.add('lg:mt-[' + (parseInt(header.clientHeight)+80) + 'px]', 'mt-[' + margintop + 'px]')
 
 // window.addEventListener('scroll', () => {
 //     headerMenu = document.getElementById('headerMenu')
-//     if (window.scrollY > 80) {
+//     if (window.scrollY > 80) {  
 //         headerMenu.style.boxShadow = '0 4px 12px rgba(0, 0, 0, 0.1)'
-//         main.classList.remove('lg:mt-[' + (parseInt(header.clientHeight)) +80+ 'px]', 'mt-[' + headerMenu.clientHeight + 'px]')
+//         main.classList.remove('lg:mt-[' + (parseInt(header.clientHeight)+80) + 'px]', 'mt-[' + margintop + 'px]')
 //         headerMenu.classList.remove(mt)
 //     } else {
-//         main.classList.add('lg:mt-[' + (parseInt(header.clientHeight)) +80+ 'px]', 'mt-[' + headerMenu.clientHeight + 'px]')
+//         main.classList.add('lg:mt-[' + (parseInt(header.clientHeight)+80) + 'px]', 'mt-[' + margintop + 'px]')
 //         header.style.boxShadow = 'none'
 //         headerMenu.classList.add(mt)
 //     }
