@@ -7,6 +7,7 @@
     <script src="{{ asset('js/tailwind.js') }}"></script>
 	<meta name="enamad" content="39542919" />
     <script src="{{ asset('js/jquery.js') }}"></script>
+    <meta name="enamad" content="39542919" />
     <link rel="shortcut icon" href="{{ asset('img/faveicon.png') }}" type="image/x-icon">
     <link rel="stylesheet" href="{{ asset('css/style.css') }}" type="text/css">
     <style>

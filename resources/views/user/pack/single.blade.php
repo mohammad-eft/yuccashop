@@ -1,6 +1,6 @@
 @extends('app.document')
 @section('title')
-شهرپشم | {{ $pack->title }}
+یوکا | {{ $pack->title }}
 @endsection
 @section('content')
 @php

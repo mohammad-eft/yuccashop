@@ -1,5 +1,5 @@
 @extends('app.document')
-@section('title', 'طبابوک | فروشگاه کتاب و لوازم تحریر')
+@section('title', 'طبابوک | فروشگاه گجت')
 @section('content')
     @php
         $setting['heroBanner'] = $setting['heroBanner'] ?? '';
@@ -22,7 +22,7 @@
             $valueIds = $product->default_value_ids ?? [];
             $valueId = !empty($valueIds) ? end($valueIds) : null;
             $tree = json_decode(json_encode($product->product_features ?? []), true) ?: [];
-            // فقط ساختار درختی ویژگی/مقدار (مثل شهرپشم) محصول متغیر حساب می‌شود
+            // فقط ساختار درختی ویژگی/مقدار (مثل یوکا) محصول متغیر حساب می‌شود
             $isVariable = !empty(array_filter(array_column($tree, 'values')));
 
             $find = function ($features, $path = []) use (&$find, $valueId) {

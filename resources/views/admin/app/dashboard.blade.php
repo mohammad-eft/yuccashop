@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="{{ url('css/style.css') }}" type="text/css">
     <link rel="stylesheet" href="{{ url('css/MultiSelect.css') }}" type="text/css">
     <title>@yield('title')</title>
+    <meta name="enamad" content="39542919" />
     <link rel="shortcut icon" href="{{ asset('logo/faveicon.png') }}" type="image/x-icon">
     <script src="{{ asset('js/tailwind.js') }}"></script>
     <script src="{{ asset('js/jquery.js') }}"></script>

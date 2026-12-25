@@ -1,6 +1,6 @@
 @extends('admin.app.dashboard')
 @section('content')
-@section('title', 'شهر پشم | ایجاد تخفیفات ویژه')
+@section('title', 'یوکا | ایجاد تخفیفات ویژه')
 
 @php
     $isEdit = $isEdit ?? false;

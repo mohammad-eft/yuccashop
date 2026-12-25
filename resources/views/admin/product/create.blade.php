@@ -1,6 +1,6 @@
 @extends('admin.app.dashboard')
 
-@section('title', 'شهر پشم | ایجاد محصول')
+@section('title', 'یوکا | ایجاد محصول')
 
 @section('content')
     <style>
