@@ -147,3 +147,8 @@ modals.forEach(modal => {
 //         headerMenu.classList.add(mt)
 //     }
 // })
+
+let header = document.querySelector('header')
+let main = document.querySelector('main')
+let mt = header.children[0].clientHeight
+main.classList.add(`!mt-[${mt+10}px]`)

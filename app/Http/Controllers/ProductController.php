@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\classes\homeSetting;
-// use App\Models\brand;
+use App\Models\brand;
 use App\Models\category;
 use App\Models\category_product;
 use App\Models\package;
@@ -833,10 +833,12 @@ class ProductController extends Controller
     public function create()
     {
         $categories = category::with('attributes')->get();
+        $brands = brand::all();
         return view('admin.product.create', [
             'categories' => $categories,
             'categoriesData' => $this->buildCategoriesData($categories),
             'setting' => homeSetting::document(),
+            'brands' => $brands,
         ]);
     }
 
@@ -860,6 +862,7 @@ class ProductController extends Controller
         // ایجاد محصول
         $productId = product::insertGetId([
             'title' => $request->title,
+            'brand_id' => $request->brand_id ?? null,
             'description' => $request->description ?? null,
             'summary' => $request->summary ?? null,
             'count' => $request->count ?? 0,

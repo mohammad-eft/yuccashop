@@ -111,7 +111,7 @@
         <!-- hero -->
 
 
-
+        @if(count($packs)>0)
         <section class="max-w-[1800px] w-11/12 mx-auto">
             <div class="w-full mx-auto flex flex-col items-center">
                 <div class="w-full flex flex-col items-center">
@@ -159,15 +159,14 @@
                 </div>
             </div>
         </section>
-
+        @endif
 
         <!-- category -->
         <!-- likly -->
+        @if(count($products)>0)
         <section class="max-w-[1800px] w-11/12 mx-auto flex flex-col gap-4 justify-start items-start">
             <div class="w-full flex flex-row gap-1 justify-between items-center">
                 <h3 class="text-xl font-bold text-(--primary-text-color)">محبوب ترین های این روز ها</h3>
-{{--                <p class="text-[#ADB4B2] max-lg:text-center max-lg:text-sm">انتخاب هایی که بیشتر از همه مورد توجه--}}
-{{--                    کاربران قرار گرفته است</p>--}}
                 <a href="#" class="text-sm text-(--secondary-text-color)">مشاهده همه</a>
             </div>
             <div class="max-w-full w-full py-2 px-1 grid grid-cols-2 lg:grid-cols-5 gap-4 justify-start overflow-x-auto lg:overflow-x-visible">
@@ -216,22 +215,7 @@
                                 data-original-price="{{ $card['primary'] }}"
                                 data-special-price="{{ $card['special'] }}"
                                 data-third-price="">
-                                {{-- @if (Auth::check() && in_array($product->id, $cartProIds) && count($product->carts))
-
-                                    <div class="w-full h-full px-4 transition-all bg-(--light-green-btn) duration-300 hover:bg-(--green-btn) cursor-pointer group flex gap-2 justify-center items-center rounded-xl"
-                                         data-product-id="{{ $product->id }}">
-                                        <button onclick="setCount(this)"
-                                                class="w-1/3 text-lg font-bold transition-all duration-300 text-(--primary-text-color) group-hover:text-white flex itmes-center justify-center cursor-pointer"
-                                                data-state="+">+
-                                        </button>
-                                        <input type="number" class="w-1/3 text-sm text-center outline-none transition-all duration-300 text-(--primary-text-color) group-hover:text-white"
-                                               readonly value="{{ $product->carts[0]->quantity }}">
-                                        <button onclick="setCount(this)"
-                                                class="w-1/3 text-lg font-bold transition-all duration-300 text-(--primary-text-color) group-hover:text-white flex itmes-center justify-center cursor-pointer"
-                                                data-state="-">-
-                                        </button>
-                                    </div>
-                                @else --}}
+           
                                 @if ($card['needsSelection'])
                                     <a href="{{ route('product.show', [$product->id]) }}"
                                         class="w-full px-4 h-full bg-(--light-green-btn) flex gap-2 justify-center items-center rounded-xl transition-all duration-300 hover:bg-(--green-btn) group">
@@ -270,6 +254,7 @@
                 @endforeach
             </div>
         </section>
+        @endif
         <!-- likly -->
 
         <!-- baner1 -->
@@ -299,6 +284,7 @@
         </section>
         <!-- baner1 -->
         <!-- new product -->
+        @if(count($newProducts)>0)
         <section class="max-w-[1800px] w-11/12 mx-auto flex flex-col gap-4 justify-start items-start">
             <div class="w-full flex flex-row justify-between items-center">
                 <h3 class="text-xl font-bold text-(--primary-text-color)">تازه به قفسه ها اضافه شده</h3>
@@ -406,10 +392,10 @@
 
             </div>
         </section>
-
+        @endif
 
         <section class="w-full flex justify-center ">
-            <div class="max-w-[1800px] w-11/12 mx-auto lg:h-60 flex max-lg:flex-col justify-between gap-3">
+            <div class="max-w-[1800px] w-11/12 mx-auto lg:max-h-40 flex max-lg:flex-col justify-between gap-3">
                 <a href="{{ $setting['rightBannerLink'] ?? '#' }}" class="lg:w-5/12 w-full rounded-2xl h-full bg-(--bg-dark-green) flex justify-center items-center">
                     <img class="w-full h-full rounded-xl"
                          src="{{ asset('storage/'.($setting['rightBanner'] ?? '')) }}" alt="">
@@ -453,7 +439,7 @@
                                 <span class="text-(--secondary-text-color)">{{ $setting['twoCardsRightButton'] ?? '' }}</span>
                             </a>
                         </div>
-                        <img class="w-1/2 mx-auto max-h-60 rounded-l-xl max-lg:order-1"
+                        <img class="w-1/2 mx-auto rounded-l-xl max-lg:order-1 max-h-[182px] object-cover"
                              src="{{ asset('storage/'.($setting['twoCardsRightImage'] ?? '')) }}"
                              alt="">
                     </div>
@@ -466,7 +452,7 @@
                                 <span>{{ $setting['twoCardsLeftButton'] ?? '' }}</span>
                             </a>
                         </div>
-                        <img class="w-1/2 mx-auto max-h-60 rounded-l-xl max-lg:order-1"
+                        <img class="w-1/2 mx-auto rounded-l-xl max-lg:order-1 max-h-[182px] object-cover"
                              src="{{ asset('storage/'.($setting['twoCardsLeftImage'] ?? '')) }}"
                              alt="">
                     </div>

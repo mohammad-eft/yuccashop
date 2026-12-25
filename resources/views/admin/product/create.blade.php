@@ -1166,7 +1166,23 @@
                                 @enderror
                             </div>
                         </div>
-                        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 mt-3.5">
+                        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 mt-3">
+                            <div class="pf-field sm:col-span-2">
+                                <label for="title">برند</label>
+                                <select name="brand_id" id="brand_id" class="text-black">
+                                    <option value="">انتخاب برند</option>
+                                    @foreach($brands as $brand)
+                                        <option value="{{ $brand->id }}" {{ old('brand_id') == $brand->id ? 'selected' : '' }}>
+                                            {{ $brand->title }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                                @error('brand_id')
+                                    <span class="pf-error">{{ $message }}</span>
+                                @enderror
+                            </div>
+                        </div>
+                        {{-- <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 mt-3.5">
                             <div class="pf-field sm:col-span-2">
                                 <label for="weight">وزن (کیلوگرم)<span class="text-[#D96F7D]">*</span></label>
                                 <input  type="number" min="0" step="any" min="0" name="weight" class="in-fa" id="weight" placeholder="1 کیلوگرم"
@@ -1175,7 +1191,7 @@
                                     <span class="pf-error">{{ $message }}</span>
                                 @enderror
                             </div>
-                        </div>
+                        </div> --}}
                     </section>
 
                     <section class="pf-card">
