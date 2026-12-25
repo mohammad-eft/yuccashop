@@ -98,13 +98,13 @@ allVariants.forEach(variant => {
     variant.addEventListener('click', () => {
 
         allVariants.forEach(vari => {
-            vari.classList.remove('ring-4', 'ring-offset-2', 'ring-blue-500');
+            vari.classList.remove('ring-4', 'ring-offset-2', 'ring-blue-500', 'ring-(--primary-text-color)');
             vari.classList.add('ring-1', 'ring-offset-5', 'ring-gray-300');
             vari.innerHTML = '';
         });
 
         variant.classList.remove('ring-1', 'ring-offset-5', 'ring-gray-300');
-        variant.classList.add('ring-4', 'ring-offset-2', 'ring-blue-500');
+        variant.classList.add('ring-4', 'ring-offset-2', 'ring-(--primary-text-color)');
 
         variant.innerHTML = `
             <svg class="size-5 text-white" aria-hidden="true"

@@ -321,8 +321,10 @@
                                     @else
                                         <button type="button" {{ (($product->count ?? 0) < 1) ? 'disabled' : '' }}
                                             onclick="addToCart(this)" data-product-id="{{ $product->id }}"
-                                            class="grid px-3 py-2 w-full text-xs shrink-0 place-items-center rounded-xl border border-[#95ADA2] bg-[#07563D] !text-white font-bold shadow-[0_3px_10px_rgba(76,107,98,0.12)] transition-all duration-200 hover:brightness-110 hover:shadow-[0_5px_14px_rgba(76,107,98,0.18)] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#95ADA2] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 sm:p-2.5 p-1.5">
-                                            افزودن به سبد خرید
+                                            class="w-full px-4 h-full bg-(--light-green-btn) flex gap-2 justify-center items-center rounded-xl cursor-pointer transition-all duration-300 hover:bg-(--green-btn) group">
+                                            <span class="lg:text-sm text-[10px] text-(--primary-text-color) font-bold transition-all duration-300 group-hover:text-white">
+                                                افزودن به سبد خرید
+                                            </span>
                                         </button>
                                     @endif
                                 </div>
@@ -507,8 +509,10 @@
                     </button>
                 @else
                     <button type="button" {{ (($product->count ?? 0) < 1) ? 'disabled' : '' }} onclick="addToCart(this)" data-product-id="{{ $product->id }}"
-                        class="grid px-3 py-1.5 w-full h-full text-xs shrink-0 place-items-center rounded-xl border border-[#95ADA2] bg-[#07563D] text-white font-bold shadow-[0_3px_10px_rgba(76,107,98,0.12)] transition-all duration-200 hover:brightness-110 hover:shadow-[0_5px_14px_rgba(76,107,98,0.18)] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#95ADA2] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 sm:p-2.5 p-1.5">
-                        افزودن به سبد خرید
+                        class="w-full px-4 h-full bg-(--light-green-btn) flex gap-2 justify-center items-center rounded-xl cursor-pointer transition-all duration-300 hover:bg-(--green-btn) group">
+                        <span class="lg:text-sm text-[10px] text-(--primary-text-color) font-bold transition-all duration-300 group-hover:text-white">
+                            افزودن به سبد خرید
+                        </span>
                     </button>
                 @endif
             </div>

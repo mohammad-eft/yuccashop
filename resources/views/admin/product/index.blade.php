@@ -1479,14 +1479,30 @@
                                 @enderror
                             </div>
                         </div>
-                       <div id="fixed-product-weight-field" class="pf-field !mt-3.5">
+                        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 mt-3">
+                            <div class="pf-field sm:col-span-2">
+                                <label for="title">برند</label>
+                                <select name="brand_id" id="brand_id" class="text-black">
+                                    <option value="">انتخاب برند</option>
+                                    @foreach($brands as $brand)
+                                        <option value="{{ $brand->id }}" {{ old('brand_id') == $brand->id ? 'selected' : '' }}>
+                                            {{ $brand->title }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                                @error('brand_id')
+                                    <span class="pf-error">{{ $message }}</span>
+                                @enderror
+                            </div>
+                        </div>
+                       {{-- <div id="fixed-product-weight-field" class="pf-field !mt-3.5">
                             <label for="weight">وزن (کیلوگرم)</label>
                             <input type="number" name="weight" id="weight" min="0" step="0.001" value=""
                                 placeholder="مثلاً ۱.۵" dir="ltr">
                             @error('weight')
                                 <span class="pf-error">{{ $message }}</span>
                             @enderror
-                        </div>
+                        </div> --}}
                     </section>
 
                     <section class="pf-card">
@@ -2251,7 +2267,7 @@
 
                             count: value.count ?? 0,
 
-                            weight: value.weight ?? '',
+                            // weight: value.weight ?? '',
 
                             open: value.open !== false,
 
@@ -2641,8 +2657,8 @@
                 const originalValue = escapeHTML(value.originalPrice);
                 const specialValue = escapeHTML(value.specialPrice);
                 const countValue = escapeHTML(value.count ?? 0);
-                const weightName = `${valuePath}[weight]`;
-                const weightValue = escapeHTML(value.weight ?? '');
+                // const weightName = `${valuePath}[weight]`;
+                // const weightValue = escapeHTML(value.weight ?? '');
 
                 if (value.children.length) {
                     return `
@@ -2662,7 +2678,7 @@
                     name="${countName}"
                     value="${countValue}"
                 >
-                <input type="hidden" name="${weightName}" value="${weightValue}">
+                <!-- <input type="hidden" name="$ {weightName}" value="$ {weightValue}"> -->
             `;
                 }
 
@@ -2714,16 +2730,16 @@
                 <div>
     <label>وزن (کیلوگرم)</label>
 
-    <input
+    <!-- <input
         type="number"
         min="0"
         step="0.001"
-        name="${weightName}"
-        value="${weightValue}"
+        name="$ {weightName}"
+        value="$ {weightValue}"
         data-weight-field
-        data-value-id="${value.id}"
+        data-value-id="$ {value.id}"
         placeholder="وزن"
-    >
+    > -->
 </div>
 
             </div>
@@ -3429,17 +3445,17 @@
                     return;
                 }
 
-                const weightInput = target.closest('[data-weight-field]');
+                // const weightInput = target.closest('[data-weight-field]');
 
-                if (weightInput) {
-                    const value = findValue(weightInput.dataset.valueId);
+                // if (weightInput) {
+                //     const value = findValue(weightInput.dataset.valueId);
 
-                    if (value) {
-                        value.weight = weightInput.value;
-                    }
+                //     if (value) {
+                //         value.weight = weightInput.value;
+                //     }
 
-                    return;
-                }
+                //     return;
+                // }
 
                 const priceInput = target.closest('[data-price-field]');
 
@@ -3833,7 +3849,8 @@
                     document.getElementById('count').value = product.count ?? 0;
                     document.getElementById('primary_price').value = product.primary_price ?? '';
                     document.getElementById('secondary_price').value = product.secondary_price ?? '';
-                    document.getElementById('weight').value = product.weight ?? '';
+                    document.getElementById('brand_id').value = product.brand_id ?? '';
+                    // document.getElementById('weight').value = product.weight ?? '';
                     document.getElementById('show_in_home').checked = !!Number(product.show_in_home);
                     document.getElementById('featured').checked = !!Number(product.featured);
                     document.getElementById('is_active').checked = !!Number(product.is_active);

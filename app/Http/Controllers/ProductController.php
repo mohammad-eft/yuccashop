@@ -963,10 +963,12 @@ class ProductController extends Controller
 
         $setting = homeSetting::document();
         $categories = category::all();
+        $brands = brand::all();
         return view('admin.product.index', [
             'products' => $products,
             'categories' => $categories,
             'setting' => $setting,
+            'brands' => $brands,
         ]);
     }
 
