@@ -11,19 +11,19 @@
     <script src="{{ asset('js/tailwind.js') }}"></script>
     <style>
         input:focus {
-            border-color: #4D806D !important;
-            box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1) !important;
+            border-color: #66827a !important;
+            box-shadow: 0 0 0 3px rgba(102, 130, 122, 0.12) !important;
             outline: none !important;
         }
         
         input:focus + span svg,
         .group:focus-within span svg {
-            color:  #4D806D !important;
+            color:  #66827a !important;
         }
         
         input {
             transition: all 0.3s ease;
-            color: #7AB39D !important;
+            color: #4c6b62 !important;
         }
         
         input::placeholder {
@@ -32,7 +32,7 @@
         }
         
         input:focus::placeholder {
-            color: #6AA28D !important;
+            color: #66827a !important;
             opacity: 0.8;
         }
         
@@ -41,9 +41,9 @@
         input:-webkit-autofill:focus, 
         input:-webkit-autofill:active {
             -webkit-background-clip: text;
-            -webkit-text-fill-color: #6AA28D !important;
+            -webkit-text-fill-color: #66827a !important;
             transition: background-color 5000s ease-in-out 0s;
-            box-shadow: inset 0 0 20px 20px #f5f3ff !important;
+            box-shadow: inset 0 0 20px 20px #fbf6ef !important;
         }
         
         @keyframes fadeIn {
@@ -55,39 +55,39 @@
             animation: fadeIn 0.8s ease-out;
         }
         
-        .bg-[#1E3F34]-gradient {
-            background: linear-gradient(135deg, #a78bfa 0%, #8b5cf6 50%, #7c3aed 100%);
+        .bg-[#95ADA2]-gradient {
+            background: linear-gradient(135deg, #D6CAED 0%, #B4A0D4 50%, #B4A0D4 100%);
         }
         
-        .btn-[#1E3F34] {
-            background: linear-gradient(to left, #8b5cf6, #a78bfa);
+        .btn-[#95ADA2] {
+            background: linear-gradient(to left, #B4A0D4, #D6CAED);
             transition: all 0.3s ease;
         }
         
-        .btn-[#1E3F34]:hover {
-            background: linear-gradient(to left, #7c3aed, #8b5cf6);
+        .btn-[#95ADA2]:hover {
+            background: linear-gradient(to left, #B4A0D4, #B4A0D4);
             transform: translateY(-2px);
-            box-shadow: 0 10px 20px -5px rgba(139, 92, 246, 0.3);
+            box-shadow: 0 10px 20px -5px rgba(102, 130, 122, 0.22);
         }
         
-        .btn-[#1E3F34]:disabled {
+        .btn-[#95ADA2]:disabled {
             background: linear-gradient(to left, #d1d5db, #9ca3af);
             transform: none;
             box-shadow: none;
             cursor: not-allowed;
         }
         
-        .footer-[#1E3F34] {
-            background: linear-gradient(to right, #8b5cf6, #a78bfa, #8b5cf6);
+        .footer-[#95ADA2] {
+            background: linear-gradient(to right, #B4A0D4, #D6CAED, #B4A0D4);
         }
         
         .closeButtonXmark:hover svg path {
-            fill: #8b5cf6 !important;
+            fill: #B4A0D4 !important;
         }
 
         /* رنگ چک‌باکس و دکمه ثبت‌نام در تمام حالت‌ها */
         #rule {
-            accent-color: #1E3F34 !important;
+            accent-color: #95ADA2 !important;
         }
 
         #signupButton,
@@ -95,15 +95,47 @@
         #signupButton:focus,
         #signupButton:active,
         #signupButton:enabled {
-            background-color: #1E3F34 !important;
+            background-color: #95ADA2 !important;
             background-image: none !important;
-            border-color: #1E3F34 !important;
+            border-color: #95ADA2 !important;
         }
 
         #signupButton:disabled {
-            background-color: #1E3F34 !important;
+            background-color: #95ADA2 !important;
             background-image: none !important;
             opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+
+        /* دکمه‌ها با همان ظاهر صفحه ورود یوکا */
+        #countDown,
+        #signupButton {
+            background: linear-gradient(135deg, #b7ddc9 0%, #95ADA2 55%, #66827a 100%) !important;
+            color: #ffffff !important;
+            border: 1px solid #66827a !important;
+            transition: all 0.3s ease !important;
+        }
+
+        #countDown:hover:not(:disabled),
+        #signupButton:hover:not(:disabled) {
+            background: linear-gradient(135deg, #95ADA2 0%, #66827a 100%) !important;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px -5px rgba(149, 173, 162, 0.30) !important;
+        }
+
+        #signupButton {
+            box-shadow: 0 10px 22px rgba(102, 130, 122, 0.24) !important;
+        }
+
+        #countDown:disabled,
+        #signupButton:disabled {
+            background: #95ADA2 !important;
+            background-image: none !important;
+            opacity: 0.55;
+            color: #ffffff !important;
+            transform: none;
+            box-shadow: none !important;
             cursor: not-allowed;
         }
 
@@ -135,13 +167,13 @@
                         @csrf
                         <!-- فیلد شماره تلفن -->
                         <div class="relative w-full group @error('phoneNumber') mb-5 @enderror">
-                            <span class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-[#1E3F34] transition-colors">
+                            <span class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-[#95ADA2] transition-colors">
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
                                 </svg>
                             </span>
                             <input type="number" min="0"
-                                class="w-full pr-10 pl-4 py-3 rounded-xl border-2 @error('phoneNumber') border-red @enderror border-gray-200 focus:border-[#1E3F34] focus:ring-0 focus:outline-none transition-all duration-300 hover:border-[#1E3F34]/30 bg-gray-50/50"
+                                class="w-full pr-10 pl-4 py-3 rounded-xl border-2 @error('phoneNumber') border-red @enderror border-gray-200 focus:border-[#95ADA2] focus:ring-0 focus:outline-none transition-all duration-300 hover:border-[#95ADA2]/30 bg-gray-50/50"
                                 name="phoneNumber" 
                                 id="phoneNumber"
                                 placeholder="شماره تلفن" value="{{ old('phoneNumber') }}" required>
@@ -151,13 +183,13 @@
                         </div>
                         <!-- فیلد کلمه عبور -->
                         <div class="relative w-full group @error('password') mb-5 @enderror">
-                            <span class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-[#1E3F34] transition-colors">
+                            <span class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-[#95ADA2] transition-colors">
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
                                 </svg>
                             </span>
                             <input type="password"
-                                class="w-full pr-10 pl-4 py-3 rounded-xl border-2 @error('password') border-red @enderror border-gray-200 focus:border-[#1E3F34] focus:ring-0 focus:outline-none transition-all duration-300 hover:border-[#1E3F34]/30 bg-gray-50/50"
+                                class="w-full pr-10 pl-4 py-3 rounded-xl border-2 @error('password') border-red @enderror border-gray-200 focus:border-[#95ADA2] focus:ring-0 focus:outline-none transition-all duration-300 hover:border-[#95ADA2]/30 bg-gray-50/50"
                                 name="password" id="password" placeholder="کلمه عبور" required value="{{ old('password') }}">
                             @error('password')
                               <span class="text-red text-sm absolute bg-white right-3 -bottom-6">{{ $message }}</span>  
@@ -165,28 +197,28 @@
                         </div>
                         <div class="relative w-full group @error('password') mb-5 @enderror flex gap-3">
                             <div class="w-3/4">
-                                <span class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-[#1E3F34] transition-colors">
+                                <span class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-[#95ADA2] transition-colors">
                                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
                                     </svg>
                                 </span>
                                 <input type="number"
-                                    class="w-full pr-10 pl-4 py-3 rounded-xl border-2 @error('code') border-red @enderror border-gray-200 focus:border-[#1E3F34] focus:ring-0 focus:outline-none transition-all duration-300 hover:border-[#1E3F34]/30 bg-gray-50/50"
+                                    class="w-full pr-10 pl-4 py-3 rounded-xl border-2 @error('code') border-red @enderror border-gray-200 focus:border-[#95ADA2] focus:ring-0 focus:outline-none transition-all duration-300 hover:border-[#95ADA2]/30 bg-gray-50/50"
                                     name="code" id="code" placeholder="کد ارسال شده" required value="{{ old('code') }}">
                                 @error('code')
                                   <span class="text-red text-sm absolute bg-white right-3 -bottom-6">{{ $message }}</span>
                                 @enderror
                             </div>
-                            <button type="button" id="countDown" class="w-1/4 text-sm rounded-xl bg-[#1E3F34] text-white cursor-pointer" onclick="sendCode(this)">ارسال کد</button>
+                            <button type="button" id="countDown" class="w-1/4 text-sm rounded-xl bg-[#95ADA2] text-white cursor-pointer" onclick="sendCode(this)">ارسال کد</button>
                         </div>
                         
                         <!-- چک‌باکس قوانین -->
-                        <div class="w-full flex gap-3 items-center mt-2 p-3 bg-[#1E3F34]/10 rounded-xl border border-[#1E3F34]">
-                            <input type="checkbox" name="rules" value="1" class="w-5 h-5 rounded border-gray-300 text-[#1E3F34] focus:ring-[#1E3F34]/50"
+                        <div class="w-full flex gap-3 items-center mt-2 p-3 bg-[#95ADA2]/10 rounded-xl border border-[#95ADA2]">
+                            <input type="checkbox" name="rules" value="1" class="w-5 h-5 rounded border-gray-300 text-[#95ADA2] focus:ring-[#95ADA2]/50"
                                 onchange="checkRule()" id="rule">
                             <label for="rules" class="text-sm text-gray-600 cursor-pointer">
                                 <span>قوانین و مقررات را </span>
-                                <span class="text-[#1E3F34]/90 font-semibold hover:text-[#1E3F34] cursor-pointer transition-colors" onclick="rules('open')">مطالعه</span>
+                                <span class="text-[#95ADA2]/90 font-semibold hover:text-[#95ADA2] cursor-pointer transition-colors" onclick="rules('open')">مطالعه</span>
                                 <span> کردم و می‌پذیرم</span>
                             </label>
                         </div>
@@ -195,24 +227,24 @@
                         <div class="fixed w-full h-dvh bg-black/50 top-0 right-0 opacity-0 invisible transition-all duration backdrop-blur-xs z-50"
                             id="rules">
                             <div
-                                class="w-2/3 h-5/6 lg:h-2/3 bg-white mx-auto mt-10 lg:mt-20 rounded-2xl transition-all duration-300 delay-200 opacity-0 scale-75 relative shadow-2xl border-2 border-[#1E3F34]/30">
+                                class="w-2/3 h-5/6 lg:h-2/3 bg-white mx-auto mt-10 lg:mt-20 rounded-2xl transition-all duration-300 delay-200 opacity-0 scale-75 relative shadow-2xl border-2 border-[#95ADA2]/30">
                                 <div
-                                    class="w-full py-4 text-center text-lg font-bold sticky top-0 right-0 bg-[#1E3F34]  text-white rounded-t-2xl">
+                                    class="w-full py-4 text-center text-lg font-bold sticky top-0 right-0 bg-[#95ADA2]  text-white rounded-t-2xl">
                                     قوانین و مقررات
                                 </div>
                                 <div class="h-5/6 overflow-y-auto px-5 py-3"
-                                    style="scrollbar-width: thin; scrollbar-color: #8b5cf6 #ede9fe;">
+                                    style="scrollbar-width: thin; scrollbar-color: #B4A0D4 #f7f2e8;">
                                     <p class="p-5 text-justify text-xs leading-loose lg:text-base text-gray-700">
                                         {{$setting['rulesAndRegulations'] ?? 'لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ، و با استفاده از طراحان گرافیک است، چاپگرها و متون بلکه روزنامه و مجله در ستون و سطرآنچنان که لازم است، و برای شرایط فعلی تکنولوژی مورد نیاز، و کاربردهای متنوع با هدف بهبود ابزارهای کاربردی می باشد، کتابهای زیادی در شصت و سه درصد گذشته حال و آینده، شناخت فراوان جامعه و متخصصان را می طلبد، تا با نرم افزارها شناخت بیشتری را برای طراحان رایانه ای علی الخصوص طراحان خلاقی، و فرهنگ پیشرو در زبان فارسی ایجاد کرد، در این صورت می توان امید داشت که تمام و دشواری موجود در ارائه راهکارها، و شرایط سخت تایپ به پایان رسد و زمان مورد نیاز شامل حروفچینی دستاوردهای اصلی، و جوابگوی سوالات پیوسته اهل دنیای موجود طراحی اساسا مورد استفاده قرار گیرد.'}}
                                     </p>
                                 </div>
                                 <div class="absolute bottom-4 left-1/2 transform -translate-x-1/2">
                                     <span
-                                        class="px-6 py-2 bg-[#1E3F34]/80 hover:bg-[#1E3F34] text-white rounded-xl cursor-pointer transition-all duration-300 shadow-lg shadow-[#1E3F34] text-sm font-medium"
+                                        class="px-6 py-2 bg-[#95ADA2]/80 hover:bg-[#95ADA2] text-white rounded-xl cursor-pointer transition-all duration-300 shadow-lg shadow-[#95ADA2] text-sm font-medium"
                                         onclick="rules('close')">متوجه شدم</span>
                                 </div>
                                 <span
-                                    class="absolute p-2 border border-gray-200 rounded-full bg-white text-gray-400 hover:text-[#1E3F34] cursor-pointer top-3 left-3 transition-all duration-300 hover:border-[#1E3F34]-300 shadow-md closeButtonXmark"
+                                    class="absolute p-2 border border-gray-200 rounded-full bg-white text-gray-400 hover:text-[#95ADA2] cursor-pointer top-3 left-3 transition-all duration-300 hover:border-[#95ADA2]-300 shadow-md closeButtonXmark"
                                     onclick="rules('close')">
                                     <svg xmlns="http://www.w3.org/2000/svg" class="size-5" viewBox="0 0 384 512">
                                         <path fill="currentColor"
@@ -225,7 +257,7 @@
                         
                         <!-- دکمه ثبت نام -->
                         <button type="submit"
-                            class="bg-[#1E3F34] w-full text-center text-white p-3.5 rounded-xl font-medium text-lg mt-4 cursor-pointer shadow-lg shadow-[#1E3F34]/20 disabled:opacity-50 disabled:cursor-not-allowed"
+                            class="bg-[#95ADA2] w-full text-center text-white p-3.5 rounded-xl font-medium text-lg mt-4 cursor-pointer shadow-lg shadow-[#95ADA2]/20 disabled:opacity-50 disabled:cursor-not-allowed"
                             id="signupButton" disabled onclick="checkAuth(event)">
                             ثبت نام
                         </button>
@@ -234,7 +266,7 @@
                         <div class="w-full text-center mt-2">
                             <span class="text-sm text-gray-600">
                                 قبلاً ثبت نام کرده‌اید؟
-                                <a href="{{ route('login') }}" class="text-[#1E3F34]/90 font-semibold hover:text-[#1E3F34] transition-colors mr-1">
+                                <a href="{{ route('login') }}" class="text-[#95ADA2]/90 font-semibold hover:text-[#95ADA2] transition-colors mr-1">
                                     وارد شوید
                                 </a>
                             </span>
@@ -254,12 +286,12 @@
 
     <!-- فوتر موبایل -->
     <footer class="md:hidden">
-        <div class="footer-[#1E3F34] w-full h-12 absolute bottom-0 flex flex-row gap-4 justify-center items-center text-white shadow-lg">
+        <div class="footer-[#95ADA2] w-full h-12 absolute bottom-0 flex flex-row gap-4 justify-center items-center text-white shadow-lg">
             <div class="flex items-center gap-2">
                 <span class="text-sm">آکادمی فائوس</span>
             </div>
             <a href="tel:{{ preg_replace('/[^0-9+]/', '', $setting['SignUpPhoneNumber'] ?? '09147794595') }}" class="text-sm hover:underline flex items-center gap-1">
-                <svg class="w-4 h-4" fill="none" stroke="#1E3F34" viewBox="0 0 24 24">
+                <svg class="w-4 h-4" fill="none" stroke="#95ADA2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
                 </svg>
                 <b>{{ $setting['SignUpPhoneNumber'] ?? '09147794595' }}</b>
@@ -271,16 +303,16 @@
 
     <!-- فوتر دسکتاپ -->
     <div class="hidden md:block fixed bottom-4 left-4">
-        <a href="tel:{{ preg_replace('/[^0-9+]/', '', $setting['SignUpPhoneNumber'] ?? '09147794595') }}" class="flex items-center gap-2 bg-white px-4 py-2 rounded-full shadow-lg hover:shadow-xl transition-shadow border border-[#1E3F34]-100">
-            <div class="w-8 h-8 bg-[#1E3F34]/10 rounded-full flex items-center justify-center">
-                <svg class="w-4 h-4 text-[#1E3F34]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <a href="tel:{{ preg_replace('/[^0-9+]/', '', $setting['SignUpPhoneNumber'] ?? '09147794595') }}" class="flex items-center gap-2 bg-white px-4 py-2 rounded-full shadow-lg hover:shadow-xl transition-shadow border border-[#95ADA2]-100">
+            <div class="w-8 h-8 bg-[#95ADA2]/10 rounded-full flex items-center justify-center">
+                <svg class="w-4 h-4 text-[#95ADA2]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
                 </svg>
             </div>
             <span class="text-gray-700 font-medium">{{ $setting['SignUpPhoneNumber'] ?? '09147794595' }}</span>
         </a>
     </div>
-    <a href="https://shahrpashm.com" class="absolute top-5 right-5 flex items-center gap-2 bg-[#1E3F34]/10 hover:bg-[#1E3F34]/30 text-[#1E3F34]/90 hover:text-[#1E3F34] px-4 py-2.5 rounded-2xl transition-all duration-300 shadow-sm hover:shadow-md border border-[#1E3F34]/60 backdrop-blur-sm font-medium text-sm group">
+    <a href="https://shahrpashm.com" class="absolute top-5 right-5 flex items-center gap-2 bg-[#95ADA2]/10 hover:bg-[#95ADA2]/30 text-[#95ADA2]/90 hover:text-[#95ADA2] px-4 py-2.5 rounded-2xl transition-all duration-300 shadow-sm hover:shadow-md border border-[#95ADA2]/60 backdrop-blur-sm font-medium text-sm group">
             <svg class="w-4 h-4 transition-transform duration-300 group-hover:-translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-4 0a1 1 0 01-1-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 01-1 1h-2z"></path>
             </svg>
@@ -415,7 +447,7 @@ function notify(content) {
             }
         }
          function sendCode(el){
-             el.innerHTML = "<div class='size-8 mx-auto border-2 border-white border-t-[#eb3153]/0 rounded-full animate-spin'></div>"
+             el.innerHTML = "<div class='size-8 mx-auto border-2 border-white border-t-[#66827a]/0 rounded-full animate-spin'></div>"
              if(phoneNumber.value == '' || password.value == ''){
                  openMessage('پر کردن همه فیلد ها الزامی است')
                  setTimeout(function(){
@@ -458,10 +490,10 @@ function notify(content) {
              let phoneNumber = document.getElementById('phoneNumber')
              countDown.classList.add('cursor-no-drop')
              countDown.classList.remove('cursor-pointer')
-             countDown.classList.remove('hover:bg-[#1E3F34]')
-             countDown.classList.add('hover:bg-[#1E3F34]/50')
-             countDown.classList.remove('bg-[#1E3F34]')
-             countDown.classList.add('bg-[#1E3F34]/50')
+             countDown.classList.remove('hover:bg-[#95ADA2]')
+             countDown.classList.add('hover:bg-[#95ADA2]/50')
+             countDown.classList.remove('bg-[#95ADA2]')
+             countDown.classList.add('bg-[#95ADA2]/50')
              countDown.setAttribute('disabled', true)
              countDown.setAttribute('dir', 'ltr')
              let count = 120
@@ -480,11 +512,11 @@ function notify(content) {
                          success: function(data) {
                              console.log(data)
                              countDown.classList.remove('cursor-no-drop')
-                             countDown.classList.add('bg-[#1E3F34]')
-                             countDown.classList.remove('bg-[#1E3F34]/50')
+                             countDown.classList.add('bg-[#95ADA2]')
+                             countDown.classList.remove('bg-[#95ADA2]/50')
                              countDown.classList.add('cursor-pointer')
-                             countDown.classList.add('hover:bg-[#1E3F34]')
-                             countDown.classList.remove('hover:bg-[#1E3F34]/50')
+                             countDown.classList.add('hover:bg-[#95ADA2]')
+                             countDown.classList.remove('hover:bg-[#95ADA2]/50')
                              countDown.removeAttribute('disabled')
                              countDown.removeAttribute('dir')
                              countDown.innerText = "ارسال مجدد"
