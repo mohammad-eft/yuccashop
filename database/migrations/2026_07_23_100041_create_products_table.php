@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('title');
             $table->longText('description')->nullable();
-            $table->string('summary')->nullable();
+            $table->longText('summary')->nullable();
             $table->bigInteger('primary_price')->nullable();
             $table->bigInteger('secondary_price')->nullable();
             $table->integer('count');
