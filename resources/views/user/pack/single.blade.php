@@ -49,11 +49,7 @@
         </div>
         @if ($pack->description)
         <div class="lg:w-10/12 w-full max-xl:text-sm max-lg:text-xs max-lg:text-center leading-7">
-            @if (strip_tags($pack->description) !== $pack->description)
-                {!! $pack->description !!}
-            @else
-                {!! nl2br(e($pack->description)) !!}
-            @endif
+            {!! $pack->description !!}
         </div>
         @endif
         {{-- <div
